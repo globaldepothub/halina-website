@@ -1635,6 +1635,56 @@ details div{color:#bdc8ba!important}
   }
 }
 
+
+
+/* MOBILE FINAL OVERRIDE: compact, centered CTA with a single-line label */
+@media screen and (max-width: 800px) {
+  .st-key-cta_panel [data-testid="stButton"],
+  .st-key-cta_order,
+  .st-key-cta_order [data-testid="stButton"] {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: max-content !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 10px auto 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  .st-key-cta_order button,
+  .st-key-cta_panel [data-testid="stButton"] button {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: max-content !important;
+    max-width: calc(100vw - 64px) !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 17px !important;
+    margin: 0 auto !important;
+    border-radius: 11px !important;
+    box-sizing: border-box !important;
+  }
+  .st-key-cta_order button p,
+  .st-key-cta_panel [data-testid="stButton"] button p {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+    font-weight: 800 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    text-align: center !important;
+  }
+}
+
 </style>
 """.replace("__PRICE__", f"{PRICE:.2f}"),
     unsafe_allow_html=True,
