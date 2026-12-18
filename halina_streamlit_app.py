@@ -1,4 +1,5 @@
 import os
+import base64
 from datetime import datetime, timedelta
 from html import escape
 from urllib.parse import quote
@@ -1341,25 +1342,21 @@ details div{color:#bdc8ba!important}
 }
 
 
-/* FIX: render hero food image as a self-contained HTML image.
-   Avoid Streamlit st.image wrapper sizing/mask issues in the previous build. */
-.st-key-hero [data-testid="column"]:first-child{flex:0 0 47%!important;width:47%!important;min-width:0!important}
-.st-key-hero [data-testid="column"]:last-child{flex:1 1 53%!important;width:53%!important;min-width:0!important}
+/* Final hero layout: native Streamlit image, stable desktop columns. */
+.st-key-hero [data-testid="stHorizontalBlock"]{flex-wrap:nowrap!important;align-items:center!important;gap:clamp(24px,4vw,56px)!important}
+.st-key-hero [data-testid="column"]:first-child,
+.st-key-hero [data-testid="stColumn"]:first-child{flex:0 0 47%!important;width:47%!important;min-width:0!important}
+.st-key-hero [data-testid="column"]:last-child,
+.st-key-hero [data-testid="stColumn"]:last-child{flex:1 1 53%!important;width:53%!important;min-width:0!important}
 .st-key-heroimg{display:block!important;width:100%!important;min-width:0!important;overflow:visible!important}
-.st-key-heroimg [data-testid="stImage"],.st-key-heroimg [data-testid="stImageContainer"]{display:none!important}
-.st-key-heroimg .hero-food-image{
- display:block!important;visibility:visible!important;opacity:1!important;
- width:100%!important;height:530px!important;max-height:none!important;
- object-fit:cover!important;object-position:center!important;
- border:0!important;border-radius:0!important;box-shadow:none!important;
- -webkit-mask-image:none!important;mask-image:none!important;
- filter:saturate(1.1) contrast(1.04)!important
-}
+.st-key-heroimg [data-testid="stImage"],.st-key-heroimg [data-testid="stImageContainer"]{display:block!important;width:100%!important;visibility:visible!important;opacity:1!important}
+.st-key-heroimg img{display:block!important;width:100%!important;height:530px!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center!important;border:0!important;border-radius:24px!important;box-shadow:0 28px 72px rgba(0,0,0,.55)!important;filter:saturate(1.1) contrast(1.04)!important}
 @media(max-width:800px){
- .st-key-hero [data-testid="column"]{width:100%!important;flex:1 1 100%!important;min-width:0!important}
- .st-key-heroimg .hero-food-image{height:300px!important;object-fit:cover!important;object-position:center 48%!important;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 82%,transparent 100%)!important;
-  mask-image:linear-gradient(180deg,#000 0%,#000 82%,transparent 100%)!important}
+ .st-key-hero [data-testid="stHorizontalBlock"]{flex-direction:column!important;flex-wrap:nowrap!important;gap:22px!important;align-items:stretch!important}
+ .st-key-hero [data-testid="column"],.st-key-hero [data-testid="stColumn"]{width:100%!important;max-width:100%!important;min-width:0!important;flex:0 0 100%!important}
+ .st-key-heroimg{display:block!important;width:100%!important;margin-top:4px!important}
+ .st-key-heroimg [data-testid="stImage"],.st-key-heroimg [data-testid="stImageContainer"]{display:block!important;width:100%!important}
+ .st-key-heroimg img{display:block!important;width:100%!important;height:300px!important;aspect-ratio:4/3!important;object-fit:cover!important;object-position:center 48%!important;border-radius:20px!important;-webkit-mask-image:none!important;mask-image:none!important}
 }
 
 </style>
@@ -1435,7 +1432,8 @@ def page_home():
         with right:
             H(f'<div class="heroart" aria-label="Ilustrasi nasi lemak"><svg viewBox="0 0 342 339" role="img" xmlns="http://www.w3.org/2000/svg"><circle cx="75" cy="52" r="88" fill="#58a34f" opacity=".55"/><ellipse cx="215" cy="203" rx="142" ry="74" fill="#faf7ed"/><ellipse cx="216" cy="204" rx="91" ry="43" fill="#b92720"/><ellipse cx="211" cy="149" rx="49" ry="30" fill="#f2bd4d"/></svg><span class="pchip"><b>RM{PRICE:.2f}</b> / bungkus</span></div>')
             with st.container(key="heroimg"):
-                H(f'<img class="hero-food-image" src="data:image/jpeg;base64,{FOOD_HERO_DATA}" alt="Nasi lemak Halina di atas daun pisang">')
+                # Paparan imej asli Streamlit; data gambar kekal terbina dalam app.py.
+                st.image(base64.b64decode(FOOD_HERO_DATA), width="stretch")
 
     space(24)
     H(f'<div class="grid3 info"><div class="card"><span class="ic">{ICON_LEAF}</span><div><div class="h3">Bungkus Daun Pisang</div><span class="mut">Sentuhan tradisi</span></div></div><div class="card"><span class="ic">{ICON_COIN}</span><div><div class="h3">Harga Mesra</div><span class="mut">Hanya RM{PRICE:.2f} sebungkus</span></div></div><div class="card"><span class="ic">{ICON_PIN}</span><div><div class="h3">Preorder Mudah</div><span class="mut">Ambil sendiri esok pagi</span></div></div></div>')
