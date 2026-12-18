@@ -154,7 +154,13 @@ def H(s):
 
 
 def space(px):
-    st.markdown(f'<div style="height:{px}px"></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="sp" style="--h:{px}px;height:var(--h)"></div>', unsafe_allow_html=True)
+
+
+LOGO_HTML = f'<span class="brw"><span class="mk">H</span><span class="logo">Halina Nasi Lemak <br class="mbr">Daun Pisang</span></span>'
+ICON_LEAF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#153c27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>'
+ICON_COIN = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#153c27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1-1.3-1.8-3-1.8s-3 .8-3 1.8 1.3 1.6 3 2.2 3 1.2 3 2.3-1.3 1.8-3 1.8-3-.8-3-1.8"/></svg>'
+ICON_PIN = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#153c27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'
 
 
 # ---------- CSS ----------
@@ -185,7 +191,7 @@ p { line-height:1.7; }
 .panel { background:#edf1df; border-radius:20px; padding:18px 24px; line-height:1.9; }
 .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
 .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-@media (max-width:800px) { .grid3, .grid4 { grid-template-columns:1fr; } }
+@media (max-width:800px) { .grid3 { grid-template-columns:1fr; } .grid4 { grid-template-columns:repeat(2,1fr); } }
 .num { width:40px; height:40px; border-radius:50%; background:#153c27; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
 .pill { white-space:nowrap; display:inline-block; background:#e3f0d8; color:#1d4a2b; font-weight:700; font-size:13px; padding:8px 14px; border-radius:999px; }
 .pill.off { background:#f6dcd3; color:#7a2410; }
@@ -199,6 +205,11 @@ p { line-height:1.7; }
 .st.p { background:#fdebc8; color:#6b3f00; } .st.pd { background:#d9e8ff; color:#123a7a; }
 .st.dl { background:#dcefd4; color:#1d4a2b; } .st.cx { background:#e8e6df; color:#3d3d38; }
 .th { font-size:12px; letter-spacing:1.4px; font-weight:700; color:#3d4a3a; }
+.brw { display:inline-flex; align-items:center; gap:10px; }
+.mk, .mbr, .ic, .lm, .pt-m, .ad-m, .faq-m { display:none; }
+.ad-d, .pt-d, .ld { display:inline; }
+.ftr { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+.st-key-mnav { display:none; }
 
 /* ---- bar atas & footer (penuh lebar) ---- */
 .st-key-topnav, .st-key-sitefooter {
@@ -297,8 +308,166 @@ input, textarea { color:#20271f !important; }
 /* ---- admin: tetapan ---- */
 .st-key-togglewrap label { width:100%; flex-direction:row-reverse; justify-content:space-between; align-items:center; }
 .st-key-togglewrap label p { font-weight:800; font-size:18px; color:#153c27; }
+
+/* =========================================================
+   TELEFON (<= 640px) - desktop tak berubah
+   ========================================================= */
+@media (max-width:640px) {
+  .block-container { padding:0 20px 110px !important; }
+  .sp { height:calc(var(--h) * .6) !important; }
+  p { line-height:1.6; }
+
+  /* skala tulisan */
+  .h1 { font-size:32px !important; line-height:1.1 !important; }
+  .h2 { font-size:24px !important; line-height:1.2 !important; }
+  .h3 { font-size:17px !important; line-height:1.3 !important; }
+  .eb { font-size:11px !important; }
+  .mut { font-size:15px; }
+  .lead { font-size:15px !important; margin:12px 0 20px !important; max-width:none; }
+  .card .mut, .panel { font-size:13px; }
+  .panel { padding:16px 18px; border-radius:20px; line-height:2; }
+  .panel.pn15 { font-size:15px; line-height:1.5; }
+  .panel.tot { font-size:15px; line-height:1.5; }
+  .panel.tot b:last-child { font-size:24px !important; }
+
+  /* bar atas */
+  .st-key-topnav { padding-top:12px; padding-bottom:12px; margin-bottom:0; }
+  .st-key-topnav [data-testid="stHorizontalBlock"] { flex-direction:row !important; flex-wrap:nowrap !important; align-items:center !important; gap:8px !important; }
+  .st-key-topnav [data-testid="stColumn"], .st-key-topnav [data-testid="column"] { width:auto !important; min-width:0 !important; flex:0 0 auto !important; }
+  .st-key-topnav [data-testid="stColumn"]:first-child { flex:1 1 auto !important; }
+  [data-testid="stColumn"]:has(.st-key-navtabs) { display:none !important; }
+  .mk { display:inline-flex; width:36px; height:36px; border-radius:50%; background:#153c27; color:#d6aa55; font-family:'Playfair Display',serif; font-weight:800; font-size:17px; align-items:center; justify-content:center; flex:none; }
+  .mbr, .ad-m { display:inline; }
+  .ad-d, .pt-d { display:none; }
+  .pt-m { display:inline; }
+  .logo { font-size:15px; line-height:1.2; white-space:normal; }
+  .ad-m small { font-weight:600; font-size:13px; color:#566050; font-family:'DM Sans',sans-serif; }
+  .pill { font-size:13px; padding:5px 12px; }
+  .st-key-topnav [data-testid="stButton"] button { min-height:38px !important; padding:0 16px !important; }
+  .st-key-topnav [data-testid="stButton"] button p { font-size:13px !important; }
+
+  /* bar tab bawah */
+  .st-key-mnav { display:flex !important; position:fixed; left:0; right:0; bottom:0; z-index:1000; background:#fff; border-top:1px solid #eee9d9; padding:8px 12px calc(10px + env(safe-area-inset-bottom)); }
+  .st-key-mnav [data-testid="stHorizontalBlock"] { flex-direction:row !important; flex-wrap:nowrap !important; gap:6px !important; }
+  .st-key-mnav [data-testid="stColumn"], .st-key-mnav [data-testid="column"] { flex:1 1 0 !important; width:auto !important; min-width:0 !important; }
+  .st-key-mnav button { width:100%; min-height:54px !important; padding:0 !important; border-radius:18px !important; background:transparent !important; border:0 !important; box-shadow:none !important; color:#566050 !important; }
+  .st-key-mnav button p { display:flex !important; flex-direction:column; align-items:center; gap:2px; font-size:11px !important; font-weight:600 !important; line-height:1.2; margin:0 !important; color:inherit !important; }
+  .st-key-mnav button [data-testid="stIconMaterial"], .st-key-mnav button span[class*="Icon"] { font-size:22px !important; }
+  .st-key-mnav button[kind="primary"], .st-key-mnav button[data-testid="stBaseButton-primary"] { background:#153c27 !important; color:#fff !important; }
+
+  /* utama: gambar dahulu, butang penuh lebar */
+  .st-key-hero [data-testid="stHorizontalBlock"] { flex-direction:column-reverse !important; flex-wrap:nowrap !important; gap:20px !important; }
+  .st-key-hero [data-testid="stColumn"] { width:100% !important; min-width:0 !important; flex:none !important; }
+  .st-key-heroimg { position:relative; }
+  .st-key-heroimg img { aspect-ratio:auto !important; height:280px; width:100%; border-radius:28px; }
+  .st-key-heroimg::after { content:"RM__PRICE__ / bungkus"; position:absolute; left:14px; bottom:14px; background:#fff; color:#153c27; font-weight:800; font-size:15px; padding:8px 16px; border-radius:999px; }
+  .st-key-herobtns [data-testid="stHorizontalBlock"] { flex-direction:column !important; gap:12px !important; }
+  .st-key-herobtns [data-testid="stColumn"], .st-key-herobtns [data-testid="column"] { width:100% !important; flex:none !important; }
+  .st-key-herobtns button { width:100% !important; min-height:52px !important; }
+  .st-key-herobtns [data-testid="stButton"] { width:100%; }
+  .st-key-hero_menu button { background:transparent !important; border:1.5px solid #153c27 !important; color:#153c27 !important; }
+  .st-key-hero_menu button p { color:#153c27 !important; }
+
+  /* kad maklumat jadi satu kad */
+  .grid3.info { gap:0; background:#fff; border:1px solid #eee9d9; border-radius:24px; padding:6px 20px; }
+  .grid3.info .card { display:flex; align-items:center; gap:12px; background:none; box-shadow:none; border-radius:0; padding:14px 0; height:auto; }
+  .grid3.info .card + .card { border-top:1px solid #eee9d9; }
+  .grid3.info .h3 { font-size:15px !important; margin:0; }
+  .ic { display:flex; width:40px; height:40px; border-radius:50%; background:#edf1df; align-items:center; justify-content:center; flex:none; }
+
+  /* langkah: garis masa */
+  .grid3.steps { display:block; border-left:2px solid #d6e0c2; margin-left:17px; padding-left:28px; }
+  .grid3.steps .card { position:relative; background:none; box-shadow:none; border-radius:0; padding:0 0 20px; height:auto; }
+  .grid3.steps .card:last-child { padding-bottom:0; }
+  .grid3.steps .num { position:absolute; left:-47px; top:0; width:34px; height:34px; margin:0; font-size:15px; }
+
+  /* panel CTA */
+  .st-key-cta_panel { position:relative; overflow:hidden; border-radius:28px; padding:36px 24px; }
+  .st-key-cta_panel::before, .st-key-cta_panel::after { content:""; position:absolute; border-radius:50%; background:#1d4d33; }
+  .st-key-cta_panel::before { right:-40px; top:-40px; width:130px; height:130px; }
+  .st-key-cta_panel::after { left:-30px; bottom:-50px; width:120px; height:120px; }
+  .st-key-cta_panel > div { position:relative; z-index:1; }
+  .st-key-cta_panel .h2 { font-size:24px !important; }
+  .st-key-cta_panel [data-testid="stButton"], .st-key-cta_order button { width:100% !important; }
+  .st-key-cta_order button { min-height:52px !important; padding:0 !important; }
+
+  /* footer */
+  .st-key-sitefooter { padding-top:28px; padding-bottom:28px; margin-top:32px; }
+  .ftr { flex-direction:column; text-align:center; gap:16px; }
+  .ftr .btn.g { width:100%; background:transparent; border:1.5px solid #153c27; color:#153c27 !important; min-height:44px; }
+
+  /* menu */
+  [class*="st-key-card_menu"] { flex-direction:row !important; align-items:flex-start !important; gap:14px !important; padding:14px; border-radius:24px; margin-bottom:12px; }
+  [class*="st-key-card_menu"] > div:first-child { flex:0 0 92px; width:92px; max-width:92px; }
+  [class*="st-key-card_menu"] > div:last-child { flex:1; min-width:0; }
+  [class*="st-key-card_menu"] img { width:92px !important; height:92px; aspect-ratio:1 !important; border-radius:20px; }
+  [class*="st-key-card_menu"] .mn-name { font-size:17px !important; margin-top:0 !important; }
+  [class*="st-key-card_menu"] .mut { font-size:13px; margin:4px 0 6px; }
+  [data-testid="stForm"] { padding:22px; border-radius:24px; }
+  [data-testid="stForm"] [data-testid="stNumberInputStepDown"], [data-testid="stForm"] [data-testid="stNumberInputStepUp"] { display:flex !important; }
+  [data-testid="stForm"] [data-testid="stFormSubmitButton"] button { min-height:56px; }
+
+  /* tentang */
+  .ph { aspect-ratio:auto; height:200px; border-radius:28px; }
+  .st-key-aboutimg img { border-radius:28px; }
+  .faq-d { display:none; }
+  .faq-m { display:block; background:#fff; border:1px solid #eee9d9; border-radius:24px; padding:4px 18px; }
+  .faq-m details { padding:14px 0; }
+  .faq-m details + details { border-top:1px solid #eee9d9; }
+  .faq-m summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:12px; font-weight:700; font-size:15px; }
+  .faq-m summary::-webkit-details-marker { display:none; }
+  .faq-m summary::after { content:""; width:8px; height:8px; border-right:2px solid #153c27; border-bottom:2px solid #153c27; transform:rotate(45deg); flex:none; margin-right:4px; }
+  .faq-m details[open] summary::after { transform:rotate(-135deg); }
+  .faq-m details div { margin-top:6px; font-size:13px; color:#566050; }
+  .mapb { flex-direction:column; align-items:stretch !important; padding:28px 24px !important; border-radius:28px !important; gap:16px !important; }
+  .mapb .btn { width:100%; min-height:44px; }
+
+  /* admin */
+  .grid4 { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .stat { padding:14px 12px; border-radius:24px; }
+  .stat span { font-size:12px; }
+  .stat b { font-size:16px; margin-top:2px; }
+  .stat.hl { grid-column:1 / -1; order:-1; padding:22px; }
+  .stat.hl span { font-size:13px; }
+  .stat.hl b { font-size:32px; margin-top:2px; }
+  .ld { display:none; }
+  .lm { display:inline; }
+  .st-key-card_orders { background:transparent !important; box-shadow:none !important; padding:0 !important; }
+  .st-key-filtertabs [data-testid="stHorizontalBlock"] { flex-wrap:nowrap !important; overflow-x:auto; justify-content:flex-start; }
+  .st-key-orderhead { display:none !important; }
+  .st-key-ordercard { gap:12px !important; }
+  [class*="st-key-orow"] { background:#fff; border:1px solid #eee9d9 !important; border-radius:24px; padding:18px; }
+  [class*="st-key-orow"] [data-testid="stHorizontalBlock"] { display:grid !important; grid-template-columns:1fr auto auto; row-gap:10px; column-gap:8px; align-items:center !important; }
+  [class*="st-key-orow"] [data-testid="stColumn"], [class*="st-key-orow"] [data-testid="column"] { width:auto !important; min-width:0 !important; flex:none !important; background:transparent !important; }
+  [class*="st-key-orow"] [data-testid="stColumn"] > [data-testid="stVerticalBlock"] { padding:0 !important; height:auto; }
+  [class*="st-key-orow"] [data-testid="stColumn"]:nth-child(1) { grid-column:1 / 2; grid-row:1; }
+  [class*="st-key-orow"] [data-testid="stColumn"]:nth-child(6) { grid-column:2 / 4; grid-row:1; justify-self:end; }
+  [class*="st-key-orow"] [data-testid="stColumn"]:nth-child(2) { grid-column:1 / 4; grid-row:2; }
+  [class*="st-key-orow"] [data-testid="stColumn"]:nth-child(3) { grid-column:1 / 3; grid-row:3; }
+  [class*="st-key-orow"] [data-testid="stColumn"]:nth-child(5) { grid-column:3 / 4; grid-row:3; justify-self:end; }
+  [class*="st-key-orow"] [data-testid="stColumn"]:nth-child(4) { grid-column:1 / 4; grid-row:4; }
+  [class*="st-key-orow"] [data-testid="stColumn"]:nth-child(7) { grid-column:1 / 3; grid-row:5; }
+  [class*="st-key-orow"] [data-testid="stColumn"]:nth-child(8) { grid-column:3 / 4; grid-row:5; }
+  [class*="st-key-orow"] [data-testid="stButton"], [class*="st-key-orow"] [data-testid="stButton"] button { width:100%; }
+  [class*="st-key-orow"] [data-testid="stButton"] button { min-height:44px !important; padding:0 18px !important; }
+  [class*="st-key-orow"] [data-testid="stButton"] button[kind="secondary"], [class*="st-key-orow"] [data-testid="stButton"] button[data-testid="stBaseButton-secondary"] { border:1.5px solid #e6c9bf !important; color:#8a3a22 !important; background:transparent !important; }
+  .cname { font-size:15px; letter-spacing:0; color:#20271f; }
+  .cell { font-size:13px; color:#566050; }
+  .cell.ph2 { display:flex; justify-content:space-between; align-items:center; font-size:15px; color:#20271f; }
+  .cell.tt { font-weight:700; color:#20271f; }
+  .cell.qty::after { content:" bungkus"; }
+  .cell.tq::after { content:" bungkus ·"; }
+  .st-key-ordertotal { background:#edf1df; border-radius:20px; padding:14px 18px; margin-top:12px; }
+  .st-key-ordertotal [data-testid="stHorizontalBlock"] { display:grid !important; grid-template-columns:1fr auto auto; column-gap:6px; align-items:center !important; }
+  .st-key-ordertotal [data-testid="stColumn"], .st-key-ordertotal [data-testid="column"] { width:auto !important; min-width:0 !important; flex:none !important; }
+  .st-key-ordertotal [data-testid="stColumn"] > [data-testid="stVerticalBlock"] { padding:0 !important; }
+  .st-key-ordertotal [data-testid="stColumn"]:nth-child(2), .st-key-ordertotal [data-testid="stColumn"]:nth-child(3), .st-key-ordertotal [data-testid="stColumn"]:nth-child(6), .st-key-ordertotal [data-testid="stColumn"]:nth-child(7), .st-key-ordertotal [data-testid="stColumn"]:nth-child(8) { display:none !important; }
+  .st-key-ordertotal .cell { font-size:15px; color:#20271f; }
+  .st-key-card_profit, .st-key-card_settings, .st-key-card_login { padding:22px; border-radius:24px; }
+  .st-key-card_profit .h3, .st-key-card_settings .h3 { font-size:19px !important; }
+}
 </style>
-""",
+""".replace("__PRICE__", f"{PRICE:.2f}"),
     unsafe_allow_html=True,
 )
 
@@ -310,7 +479,7 @@ def public_nav():
     with st.container(key="topnav"):
         c1, c2, c3 = st.columns([3.1, 4.6, 1.8], vertical_alignment="center")
         with c1:
-            H(f'<span class="logo">{BRAND}</span>')
+            H(LOGO_HTML)
         with c2:
             with st.container(key="navtabs"):
                 items = [("home", "Utama"), ("menu", "Menu & Tempah"), ("about", "Tentang & Soalan Lazim")]
@@ -319,15 +488,25 @@ def public_nav():
                 for col, (k, label) in zip(st.columns(len(items)), items):
                     col.button(label, key=f"nav_{k}", type="primary" if st.session_state.page == k else "secondary", on_click=go, args=(k,))
         with c3:
-            badge = '<span class="pill">● Tempahan Dibuka</span>' if is_open else '<span class="pill off">● Tempahan Ditutup</span>'
+            badge = (
+                '<span class="pill">● <span class="pt-d">Tempahan Dibuka</span><span class="pt-m">Dibuka</span></span>'
+                if is_open
+                else '<span class="pill off">● <span class="pt-d">Tempahan Ditutup</span><span class="pt-m">Ditutup</span></span>'
+            )
             H(f'<div style="text-align:right">{badge}</div>')
+    with st.container(key="mnav"):
+        mitems = [("home", ":material/home: Utama"), ("menu", ":material/restaurant_menu: Menu"), ("about", ":material/info: Tentang")]
+        if st.session_state.admin_ok:
+            mitems.append(("admin", ":material/admin_panel_settings: Admin"))
+        for col, (k, label) in zip(st.columns(len(mitems)), mitems):
+            col.button(label, key=f"mnav_{k}", type="primary" if st.session_state.page == k else "secondary", on_click=go, args=(k,))
 
 
 def admin_nav():
     with st.container(key="topnav"):
         c1, c2 = st.columns([5, 1.1], vertical_alignment="center")
         with c1:
-            H(f'<span class="logo">{BRAND} · Panel Admin</span>')
+            H('<span class="brw"><span class="mk">H</span><span class="logo"><span class="ad-d">Halina Nasi Lemak Daun Pisang · Panel Admin</span><span class="ad-m">Panel Admin<br><small>Halina Nasi Lemak</small></span></span></span>')
         if st.session_state.admin_ok:
             if c2.button("Log Keluar", key="adm_out", type="primary", width="stretch"):
                 st.session_state.admin_ok = False
@@ -339,7 +518,7 @@ def admin_nav():
 def footer():
     with st.container(key="sitefooter"):
         H(
-            f"""<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+            f"""<div class="ftr">
             <div><div class="h3" style="font-size:20px">{BRAND}</div>
             <div class="mut" style="font-size:14px">Teluk Bahang, Pulau Pinang · WhatsApp 019-419 8139</div></div>
             <a class="btn g" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank">WhatsApp Kami</a></div>"""
@@ -351,34 +530,35 @@ def footer():
 # =========================================================
 def page_home():
     space(40)
-    left, right = st.columns([1.1, 1], gap="large", vertical_alignment="center")
-    with left:
-        H(
-            f"""<div class="eb">RASA TRADISI TELUK BAHANG</div>
-            <div class="h1">Nasi Lemak Daun Pisang, dari hati.</div>
-            <p class="lead">Ringkas, sedap dan mengenyangkan. Tempah hari ini, ambil esok pagi pada harga mesra RM{PRICE:.2f} sebungkus.</p>"""
-        )
-        with st.container(key="herobtns"):
-            b1, b2 = st.columns(2)
-            b1.button("Tempah Sekarang", key="hero_order", type="primary", on_click=go, args=("menu",))
-            b2.button("Lihat Menu", key="hero_menu", type="primary", on_click=go, args=("menu",))
-    with right:
-        with st.container(key="heroimg"):
-            st.image(FOOD_IMAGE, width="stretch")
+    with st.container(key="hero"):
+        left, right = st.columns([1.1, 1], gap="large", vertical_alignment="center")
+        with left:
+            H(
+                f"""<div class="eb">RASA TRADISI TELUK BAHANG</div>
+                <div class="h1">Nasi Lemak Daun Pisang, dari hati.</div>
+                <p class="lead">Ringkas, sedap dan mengenyangkan. Tempah hari ini, ambil esok pagi pada harga mesra RM{PRICE:.2f} sebungkus.</p>"""
+            )
+            with st.container(key="herobtns"):
+                b1, b2 = st.columns(2)
+                b1.button("Tempah Sekarang", key="hero_order", type="primary", on_click=go, args=("menu",))
+                b2.button("Lihat Menu", key="hero_menu", type="primary", on_click=go, args=("menu",))
+        with right:
+            with st.container(key="heroimg"):
+                st.image(FOOD_IMAGE, width="stretch")
 
     space(24)
     H(
-        f"""<div class="grid3">
-        <div class="card"><div class="h3">Bungkus Daun Pisang</div><span class="mut">Sentuhan tradisi, wangi dan segar.</span></div>
-        <div class="card"><div class="h3">Harga Mesra</div><span class="mut">Hanya RM{PRICE:.2f} sebungkus.</span></div>
-        <div class="card"><div class="h3">Ambil Sendiri</div><span class="mut">Esok, {PICKUP_TIME}, Teluk Bahang.</span></div></div>"""
+        f"""<div class="grid3 info">
+        <div class="card"><span class="ic">{ICON_LEAF}</span><div><div class="h3">Bungkus Daun Pisang</div><span class="mut">Sentuhan tradisi, wangi dan segar.</span></div></div>
+        <div class="card"><span class="ic">{ICON_COIN}</span><div><div class="h3">Harga Mesra</div><span class="mut">Hanya RM{PRICE:.2f} sebungkus.</span></div></div>
+        <div class="card"><span class="ic">{ICON_PIN}</span><div><div class="h3">Ambil Sendiri</div><span class="mut">Esok, {PICKUP_TIME}, Teluk Bahang.</span></div></div></div>"""
     )
 
     space(40)
     H('<div class="eb">CARA TEMPAH</div><div class="h2">Tiga langkah mudah</div>')
     space(8)
     H(
-        f"""<div class="grid3">
+        f"""<div class="grid3 steps">
         <div class="card"><div class="num">1</div><div class="h3">Pilih menu</div><span class="mut">Pilih nasi lemak dan bilangan bungkus.</span></div>
         <div class="card"><div class="num">2</div><div class="h3">Hantar ke WhatsApp</div><span class="mut">Tempahan terus sampai ke pemilik untuk pengesahan.</span></div>
         <div class="card"><div class="num">3</div><div class="h3">Ambil esok pagi</div><span class="mut">Datang ambil antara {PICKUP_TIME}.</span></div></div>"""
@@ -404,7 +584,7 @@ def page_menu():
         with col:
             with st.container(key=f"card_menu{i}"):
                 st.image(FOOD_IMAGE, width="stretch")
-                H(f'<div class="h3" style="font-size:24px;margin-top:6px">{name}</div><p class="mut">{desc}</p><b style="color:#153c27">RM{PRICE:.2f} / bungkus</b>')
+                H(f'<div class="h3 mn-name" style="font-size:24px;margin-top:6px">{name}</div><p class="mut">{desc}</p><b style="color:#153c27">RM{PRICE:.2f} / bungkus</b>')
 
     space(40)
     info, form_col = st.columns([0.8, 1.2], gap="large")
@@ -428,7 +608,7 @@ def page_menu():
             qty = c4.number_input("Kuantiti", min_value=1, max_value=MAX_QUANTITY, value=1, step=1)
             notes = st.text_input("Nota tambahan (pilihan)", placeholder="Jika ada permintaan tambahan")
             total = qty * PRICE
-            H(f'<div class="panel" style="display:flex;justify-content:space-between;align-items:center"><b>Jumlah bayaran</b><b style="font-size:28px;color:#153c27">RM{total:.2f}</b></div>')
+            H(f'<div class="panel tot" style="display:flex;justify-content:space-between;align-items:center"><b>Jumlah bayaran</b><b style="font-size:28px;color:#153c27">RM{total:.2f}</b></div>')
             submitted = st.form_submit_button("Hantar Tempahan Melalui WhatsApp →", type="primary", width="stretch")
 
         if submitted:
@@ -495,7 +675,7 @@ def page_about():
             """<div class="eb">CERITA HALINA</div><div class="h2" style="font-size:40px">Sarapan tradisi, dari hati.</div>
             <p class="mut" style="margin:16px 0">Halina Nasi Lemak Daun Pisang membawakan pilihan sarapan yang ringkas dan mesra untuk masyarakat sekitar Teluk Bahang.</p>
             <p class="mut">Kami percaya makanan yang sedap tidak semestinya mahal. Sebab itu setiap bungkus hanya RM2.</p>
-            <div class="panel" style="margin-top:20px"><b>Terima kasih kerana menyokong perniagaan kecil tempatan.</b></div>"""
+            <div class="panel pn15" style="margin-top:20px"><b>Terima kasih kerana menyokong perniagaan kecil tempatan.</b></div>"""
         )
 
     space(48)
@@ -506,11 +686,12 @@ def page_about():
         ("Pukul berapa boleh ambil?", f"Antara {PICKUP_TIME}."),
     ]
     cards = "".join(f'<div class="card" style="margin-bottom:12px;height:auto"><div class="h3" style="font-size:18px">{q}</div><span class="mut">{a}</span></div>' for q, a in faqs)
-    H(f'<div style="max-width:860px;margin:0 auto"><div class="h2" style="font-size:36px;margin-bottom:20px">Soalan lazim</div>{cards}</div>')
+    acc = "".join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><div>{a}</div></details>' for i, (q, a) in enumerate(faqs))
+    H(f'<div style="max-width:860px;margin:0 auto"><div class="h2" style="font-size:36px;margin-bottom:20px">Soalan lazim</div><div class="faq-d">{cards}</div><div class="faq-m">{acc}</div></div>')
 
     space(40)
     H(
-        f"""<div style="background:#153c27;border-radius:28px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+        f"""<div class="mapb" style="background:#153c27;border-radius:28px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
         <div><div class="h3" style="color:#fff;font-size:26px">{BRAND}</div>
         <p style="color:#e8efe2;margin:0">Berhampiran Pasar Teluk Bahang, Jalan Hassan Abbas, 11050 Teluk Bahang, Pulau Pinang.</p></div>
         <a class="btn" href="{MAPS_URL}" target="_blank">Lihat Peta →</a></div>"""
@@ -575,9 +756,9 @@ def page_admin():
     space(8)
     H(
         f"""<div class="grid4">
-        <div class="stat"><span>Jumlah tempahan</span><b>{len(df)}</b></div>
+        <div class="stat"><span><span class="ld">Jumlah tempahan</span><span class="lm">Tempahan</span></span><b>{len(df)}</b></div>
         <div class="stat"><span>Belum bayar</span><b>RM{unpaid:.2f}</b></div>
-        <div class="stat"><span>Jualan (Paid + Delivered)</span><b>RM{sales:.2f}</b></div>
+        <div class="stat"><span><span class="ld">Jualan (Paid + Delivered)</span><span class="lm">Jualan</span></span><b>RM{sales:.2f}</b></div>
         <div class="stat hl"><span>Untung bersih</span><b>RM{profit:.2f}</b></div></div>"""
     )
     space(24)
@@ -603,14 +784,14 @@ def page_admin():
                     c = st.columns(ORDER_COLS)
                     c[0].markdown(f'<div class="cname">{escape(str(o["customer_name"]))}</div>', unsafe_allow_html=True)
                     c[1].markdown(
-                        f'<div class="cell">{escape(fmt_phone(o["phone"]))}<a class="hub" href="https://wa.me/{wa_number(o["phone"])}" target="_blank">Hubungi</a></div>',
+                        f'<div class="cell ph2"><span>{escape(fmt_phone(o["phone"]))}</span><a class="hub" href="https://wa.me/{wa_number(o["phone"])}" target="_blank">Hubungi</a></div>',
                         unsafe_allow_html=True,
                     )
                     note = o.get("notes")
                     extra = f"<small>📝 {escape(str(note))}</small>" if pd.notna(note) and str(note).strip() else ""
                     c[2].markdown(f'<div class="cell">{escape(str(o["menu"]))}{extra}</div>', unsafe_allow_html=True)
-                    c[3].markdown(f'<div class="cell">{int(o["quantity"])}</div>', unsafe_allow_html=True)
-                    c[4].markdown(f'<div class="cell">RM{float(o["total"]):.2f}</div>', unsafe_allow_html=True)
+                    c[3].markdown(f'<div class="cell qty">{int(o["quantity"])}</div>', unsafe_allow_html=True)
+                    c[4].markdown(f'<div class="cell tt">RM{float(o["total"]):.2f}</div>', unsafe_allow_html=True)
                     c[5].markdown(f'<span class="st {STATUS_CLASS.get(status, "p")}">{STATUSES.get(status, status)}</span>', unsafe_allow_html=True)
                     if status == "pending" and c[6].button("Tandakan Paid", key=f"paid_{oid}", type="primary"):
                         set_status(oid, "paid"); st.rerun()
@@ -623,7 +804,7 @@ def page_admin():
         with st.container(key="ordertotal"):
             tc = st.columns(ORDER_COLS)
             tc[0].markdown('<div class="cell"><b>Jumlah</b></div>', unsafe_allow_html=True)
-            tc[3].markdown(f'<div class="cell"><b>{int(view["quantity"].sum())}</b></div>', unsafe_allow_html=True)
+            tc[3].markdown(f'<div class="cell tq"><b>{int(view["quantity"].sum())}</b></div>', unsafe_allow_html=True)
             tc[4].markdown(f'<div class="cell"><b>RM{float(view["total"].sum()):.2f}</b></div>', unsafe_allow_html=True)
 
     space(24)
