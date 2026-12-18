@@ -234,12 +234,24 @@ p { line-height:1.7; }
 [data-testid="stButton"] button[kind="primary"], [data-testid="stButton"] button[data-testid="stBaseButton-primary"],
 [data-testid="stFormSubmitButton"] button { background:#153c27 !important; border-color:#153c27 !important; color:#fff !important; }
 [data-testid="stButton"] button[kind="primary"] p, [data-testid="stFormSubmitButton"] button p { color:#fff !important; }
-.st-key-hero_order button, .st-key-cta_order button { background:#d6aa55 !important; border-color:#d6aa55 !important; color:#153c27 !important; }
-.st-key-hero_order button p, .st-key-cta_order button p { color:#153c27 !important; }
+.st-key-hero_order [data-testid="stButton"] button, .st-key-cta_order [data-testid="stButton"] button,
+.st-key-hero_order [data-testid="stButton"] button[kind="primary"], .st-key-cta_order [data-testid="stButton"] button[kind="primary"],
+.st-key-hero_order [data-testid="stButton"] button[data-testid="stBaseButton-primary"], .st-key-cta_order [data-testid="stButton"] button[data-testid="stBaseButton-primary"] { background:#d6aa55 !important; border-color:#d6aa55 !important; color:#153c27 !important; }
+.st-key-hero_order [data-testid="stButton"] button p, .st-key-cta_order [data-testid="stButton"] button p,
+.st-key-hero_order [data-testid="stButton"] button[kind="primary"] p, .st-key-cta_order [data-testid="stButton"] button[kind="primary"] p { color:#153c27 !important; }
+
+/* ---- butang hero (besar, rapat) ---- */
+.st-key-herobtns [data-testid="stHorizontalBlock"] { gap:12px !important; flex-wrap:wrap !important; }
+.st-key-herobtns [data-testid="stColumn"], .st-key-herobtns [data-testid="column"] { flex:0 0 auto !important; width:auto !important; min-width:0 !important; }
+.st-key-herobtns button { min-height:60px !important; padding:0 38px !important; }
+.st-key-herobtns button p { font-size:18px !important; white-space:nowrap !important; margin:0 !important; }
 
 /* ---- panel gelap CTA ---- */
-.st-key-cta_panel { background:#153c27; border-radius:24px; padding:40px; text-align:center; }
+.st-key-cta_panel { background:#153c27; border-radius:28px; padding:56px 40px; text-align:center; align-items:center !important; }
+.st-key-cta_panel [data-testid="stMarkdown"], .st-key-cta_panel [data-testid="stMarkdownContainer"] { text-align:center !important; }
 .st-key-cta_panel [data-testid="stButton"] { display:flex; justify-content:center; }
+.st-key-cta_order button { min-height:60px !important; padding:0 38px !important; }
+.st-key-cta_order button p { font-size:18px !important; white-space:nowrap !important; margin:0 !important; }
 
 /* ---- gambar ---- */
 [data-testid="stImage"] img { border-radius:20px; }
@@ -346,9 +358,10 @@ def page_home():
             <div class="h1">Nasi Lemak Daun Pisang, dari hati.</div>
             <p class="lead">Ringkas, sedap dan mengenyangkan. Tempah hari ini, ambil esok pagi pada harga mesra RM{PRICE:.2f} sebungkus.</p>"""
         )
-        b1, b2, _ = st.columns([1.3, 1, 1.2])
-        b1.button("Tempah Sekarang", key="hero_order", type="primary", on_click=go, args=("menu",))
-        b2.button("Lihat Menu", key="hero_menu", type="primary", on_click=go, args=("menu",))
+        with st.container(key="herobtns"):
+            b1, b2 = st.columns(2)
+            b1.button("Tempah Sekarang", key="hero_order", type="primary", on_click=go, args=("menu",))
+            b2.button("Lihat Menu", key="hero_menu", type="primary", on_click=go, args=("menu",))
     with right:
         with st.container(key="heroimg"):
             st.image(FOOD_IMAGE, width="stretch")
