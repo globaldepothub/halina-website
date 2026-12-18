@@ -587,6 +587,35 @@ input, textarea { color:#20271f !important; }
  .pickup-highlight { padding:24px 20px; border-radius:24px; }
 }
 
+/* FIX: pastikan header dan bahagian hero tidak terpotong di bahagian atas */
+[data-testid="stAppViewContainer"] > .main,
+[data-testid="stMain"] { padding-top:0 !important; margin-top:0 !important; }
+.block-container { padding-top:0 !important; }
+.st-key-topnav {
+  top:0 !important; left:0 !important; right:0 !important;
+  z-index:999 !important; transform:none !important;
+  min-height:76px;
+}
+.st-key-topnav [data-testid="stVerticalBlock"] { overflow:visible !important; }
+.st-key-hero {
+  min-height:100svh !important;
+  padding-top:clamp(170px, 19vh, 220px) !important;
+  padding-bottom:100px !important;
+  overflow:visible !important;
+  background-position:center 48% !important;
+}
+.st-key-hero [data-testid="stMarkdownContainer"] { overflow:visible !important; }
+@media (max-width:640px) {
+  .st-key-topnav { min-height:76px !important; padding-top:18px !important; padding-bottom:12px !important; }
+  .st-key-hero {
+    min-height:100svh !important;
+    padding:190px 24px 105px !important;
+    background-position:58% center !important;
+  }
+  .st-key-hero .eb { margin-top:0 !important; }
+  .st-key-hero .h1 { overflow:visible !important; padding-bottom:3px; }
+}
+
 </style>
 """.replace("__PRICE__", f"{PRICE:.2f}"),
     unsafe_allow_html=True,
