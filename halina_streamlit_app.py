@@ -185,7 +185,7 @@ p { line-height:1.7; }
 .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
 @media (max-width:800px) { .grid3, .grid4 { grid-template-columns:1fr; } }
 .num { width:40px; height:40px; border-radius:50%; background:#153c27; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
-.pill { display:inline-block; background:#e3f0d8; color:#1d4a2b; font-weight:700; font-size:13px; padding:8px 14px; border-radius:999px; }
+.pill { white-space:nowrap; display:inline-block; background:#e3f0d8; color:#1d4a2b; font-weight:700; font-size:13px; padding:8px 14px; border-radius:999px; }
 .pill.off { background:#f6dcd3; color:#7a2410; }
 .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 26px; border-radius:999px; background:#d6aa55; color:#153c27 !important; font-weight:800; text-decoration:none !important; font-size:16px; }
 .btn.g { background:#153c27; color:#fff !important; }
@@ -200,14 +200,18 @@ p { line-height:1.7; }
 
 /* ---- bar atas & footer (penuh lebar) ---- */
 .st-key-topnav, .st-key-sitefooter {
-  background:#fff; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);
-  padding-left:calc(50vw - 50%); padding-right:calc(50vw - 50%);
+  background:#fff; box-sizing:border-box !important;
+  width:100vw !important; max-width:100vw !important;
+  margin-left:calc(50% - 50vw) !important; margin-right:0 !important;
+  padding-left:max(20px, calc((100vw - 1096px) / 2)) !important;
+  padding-right:max(20px, calc((100vw - 1096px) / 2)) !important;
 }
 .st-key-topnav { border-bottom:1px solid #e6e2d2; padding-top:12px; padding-bottom:12px; margin-bottom:8px; }
 .st-key-sitefooter { border-top:1px solid #e6e2d2; padding-top:32px; padding-bottom:32px; margin-top:56px; }
 
 /* ---- tab navigasi & penapis (butang bulat) ---- */
-.st-key-navtabs [data-testid="stHorizontalBlock"], .st-key-filtertabs [data-testid="stHorizontalBlock"] { gap:6px !important; flex-wrap:wrap !important; justify-content:center; }
+.st-key-navtabs [data-testid="stHorizontalBlock"], .st-key-filtertabs [data-testid="stHorizontalBlock"] { gap:6px !important; flex-wrap:nowrap !important; justify-content:center; }
+@media (max-width:800px) { .st-key-navtabs [data-testid="stHorizontalBlock"], .st-key-filtertabs [data-testid="stHorizontalBlock"] { flex-wrap:wrap !important; } }
 .st-key-filtertabs [data-testid="stHorizontalBlock"] { justify-content:flex-start; }
 .st-key-navtabs [data-testid="stColumn"], .st-key-navtabs [data-testid="column"],
 .st-key-filtertabs [data-testid="stColumn"], .st-key-filtertabs [data-testid="column"] { flex:0 0 auto !important; width:auto !important; min-width:0 !important; }
@@ -215,7 +219,7 @@ p { line-height:1.7; }
   border-radius:999px !important; min-height:44px !important; padding:0 18px !important;
   background:transparent !important; border:0 !important; color:#28583a !important; box-shadow:none !important;
 }
-.st-key-navtabs button p, .st-key-filtertabs button p { color:inherit !important; font-weight:600 !important; font-size:15px !important; margin:0 !important; }
+.st-key-navtabs button p, .st-key-filtertabs button p { white-space:nowrap !important; color:inherit !important; font-weight:600 !important; font-size:15px !important; margin:0 !important; }
 .st-key-navtabs button:hover, .st-key-filtertabs button:hover { background:#e3f0d8 !important; }
 .st-key-navtabs button[kind="primary"], .st-key-navtabs button[data-testid="stBaseButton-primary"],
 .st-key-filtertabs button[kind="primary"], .st-key-filtertabs button[data-testid="stBaseButton-primary"] { background:#153c27 !important; color:#fff !important; }
@@ -264,7 +268,7 @@ input, textarea { color:#20271f !important; }
 # =========================================================
 def public_nav():
     with st.container(key="topnav"):
-        c1, c2, c3 = st.columns([1.2, 4.6, 1.3], vertical_alignment="center")
+        c1, c2, c3 = st.columns([1.3, 5, 1.7], vertical_alignment="center")
         with c1:
             H('<span class="logo">Halina</span>')
         with c2:
