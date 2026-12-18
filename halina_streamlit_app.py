@@ -1602,6 +1602,39 @@ details div{color:#bdc8ba!important}
     letter-spacing:.1px!important;color:#183b28!important;white-space:normal!important;text-align:center!important;
   }
 }
+
+/* CTA: butang Tempah Sekarang lebih kemas, kecil dan teks kekal sebaris */
+.st-key-cta_panel [data-testid="stButton"]{
+  display:flex!important;justify-content:center!important;width:100%!important;
+}
+.st-key-cta_order,
+.st-key-cta_order [data-testid="stButton"]{
+  width:auto!important;max-width:max-content!important;margin:8px auto 0!important;
+}
+.st-key-cta_order button{
+  display:inline-flex!important;width:auto!important;min-width:0!important;
+  min-height:44px!important;height:44px!important;padding:0 25px!important;
+  border-radius:13px!important;
+}
+.st-key-cta_order button p{
+  white-space:nowrap!important;overflow-wrap:normal!important;
+  font-size:14px!important;line-height:1!important;font-weight:800!important;
+  margin:0!important;
+}
+@media(max-width:800px){
+  .st-key-cta_order,.st-key-cta_order [data-testid="stButton"]{
+    width:auto!important;max-width:max-content!important;
+  }
+  .st-key-cta_order button{
+    width:auto!important;min-width:0!important;max-width:max-content!important;
+    min-height:42px!important;height:42px!important;padding:0 21px!important;
+    border-radius:12px!important;
+  }
+  .st-key-cta_order button p{
+    white-space:nowrap!important;font-size:13px!important;line-height:1!important;
+  }
+}
+
 </style>
 """.replace("__PRICE__", f"{PRICE:.2f}"),
     unsafe_allow_html=True,
