@@ -38,7 +38,7 @@ def find_image(*names):
     return None
 
 
-FOOD_IMAGE = find_image("halina-nasi-lemak.jpg") or FALLBACK_IMAGE
+FOOD_IMAGE = find_image("halina-nasi-lemak.jpg", "halina-nasi-lemak(1).jpg") or FALLBACK_IMAGE
 # Letak fail "halina-suasana.jpg" sebelah app.py kalau ada gambar gerai.
 # Kalau tiada, kotak hijau "Foto suasana / gerai" dipaparkan (ikut mockup).
 ABOUT_IMAGE = find_image("halina-suasana.jpg")
@@ -1400,7 +1400,7 @@ details div{color:#bdc8ba!important}
 @media (max-width:800px){
   .block-container{padding-left:18px!important;padding-right:18px!important;padding-bottom:120px!important;overflow-x:hidden!important}
   .st-key-hero{padding:18px 0 24px!important;min-height:0!important}
-  .st-key-hero [data-testid="stHorizontalBlock"]{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:20px!important}
+  .st-key-hero [data-testid="stHorizontalBlock"]{display:flex!important;flex-direction:column-reverse!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:20px!important}
   .st-key-hero [data-testid="stColumn"]{width:100%!important;min-width:0!important;max-width:100%!important;flex:0 0 100%!important}
   .st-key-hero .h1{font-size:clamp(36px,10vw,46px)!important;line-height:1.04!important;letter-spacing:-1.1px!important;overflow-wrap:normal!important}
   .st-key-hero .lead{font-size:14px!important;line-height:1.65!important;margin:12px 0 18px!important;max-width:100%!important}
