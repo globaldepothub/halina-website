@@ -1424,6 +1424,140 @@ details div{color:#bdc8ba!important}
   .st-key-topnav_order button p{font-size:10px!important;white-space:nowrap!important}
   [data-testid="stBottom"]{z-index:20!important}
 }
+
+
+/* HALINA MOBILE CTA — centered, polished premium buttons */
+@media (max-width:800px){
+  .st-key-herobtns{
+    width:min(100%,360px)!important;
+    max-width:360px!important;
+    margin:24px auto 0!important;
+    padding:0!important;
+  }
+  .st-key-herobtns [data-testid="stHorizontalBlock"]{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    flex-wrap:nowrap!important;
+    gap:13px!important;
+    width:100%!important;
+  }
+  .st-key-herobtns [data-testid="stColumn"]{
+    display:flex!important;
+    flex:0 0 100%!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    justify-content:center!important;
+  }
+  .st-key-herobtns [data-testid="stVerticalBlock"]{
+    width:100%!important;
+    align-items:stretch!important;
+  }
+  .st-key-herobtns [data-testid="stButton"]{width:100%!important;margin:0!important}
+  .st-key-herobtns button{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:59px!important;
+    height:59px!important;
+    padding:0 20px!important;
+    border-radius:18px!important;
+    font-family:'Manrope','DM Sans',sans-serif!important;
+    font-size:14px!important;
+    font-weight:850!important;
+    letter-spacing:.65px!important;
+    line-height:1.2!important;
+    white-space:normal!important;
+    transition:transform .2s ease,box-shadow .2s ease!important;
+  }
+  .st-key-herobtns button p{
+    margin:0!important;
+    width:100%!important;
+    text-align:center!important;
+    font-size:14px!important;
+    line-height:1.2!important;
+    font-weight:850!important;
+    letter-spacing:.65px!important;
+    white-space:normal!important;
+    overflow-wrap:normal!important;
+  }
+  .st-key-herobtns button[kind="primary"],
+  .st-key-herobtns button[data-testid="stBaseButton-primary"]{
+    color:#142017!important;
+    background:linear-gradient(112deg,#f7dfaa 0%,#e5bd70 48%,#c28c43 100%)!important;
+    border:1px solid rgba(255,235,194,.95)!important;
+    box-shadow:0 12px 30px rgba(210,165,83,.27),inset 0 1px 0 rgba(255,255,255,.72)!important;
+  }
+  .st-key-herobtns button[kind="primary"] p,
+  .st-key-herobtns button[data-testid="stBaseButton-primary"] p{color:#142017!important}
+  .st-key-herobtns button[kind="secondary"],
+  .st-key-herobtns button[data-testid="stBaseButton-secondary"]{
+    color:#f8edda!important;
+    background:linear-gradient(135deg,rgba(23,66,45,.92),rgba(8,28,19,.98))!important;
+    border:1px solid rgba(225,185,105,.72)!important;
+    box-shadow:0 9px 24px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08)!important;
+  }
+  .st-key-herobtns button[kind="secondary"] p,
+  .st-key-herobtns button[data-testid="stBaseButton-secondary"] p{color:#f8edda!important}
+  .st-key-herobtns button:active{transform:scale(.985)!important}
+}
+
+
+/* FINAL PHONE POLISH — top booking button + centered home sections */
+@media (max-width:800px){
+  /* Top navigation booking button: give the label room to wrap neatly */
+  .st-key-topnav [data-testid="stColumn"]:nth-child(3){
+    flex:0 0 142px!important;width:142px!important;min-width:142px!important;
+  }
+  .st-key-topnav_order,[data-testid="stButton"]:has(button[key="topnav_order"]){width:100%!important;min-width:0!important}
+  .st-key-topnav_order [data-testid="stButton"],
+  .st-key-topnav_order button,[data-testid="stButton"] button[key="topnav_order"]{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:100%!important;min-width:0!important;min-height:52px!important;height:auto!important;
+    padding:8px 10px!important;border-radius:16px!important;
+    background:linear-gradient(125deg,#f6dfa8 0%,#dfb65f 55%,#bd873a 100%)!important;
+    border:1px solid rgba(255,238,198,.9)!important;
+    box-shadow:0 8px 22px rgba(210,165,83,.24),inset 0 1px 0 rgba(255,255,255,.65)!important;
+    white-space:normal!important;overflow:visible!important;
+  }
+  .st-key-topnav_order button p,[data-testid="stButton"] button[key="topnav_order"] p{
+    width:100%!important;margin:0!important;text-align:center!important;
+    color:#171307!important;font-size:11px!important;font-weight:850!important;
+    line-height:1.25!important;letter-spacing:.1px!important;
+    white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;
+  }
+
+  /* MENU KAMI heading and menu card copy */
+  .st-key-home_menu_intro{text-align:center!important;width:100%!important}
+  .st-key-home_menu_intro .eb,.st-key-home_menu_intro .h2,
+  .st-key-home_menu_intro p{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+  .st-key-home_menu1,.st-key-home_menu2{text-align:center!important}
+  .st-key-home_menu1 .h3,.st-key-home_menu2 .h3,
+  .st-key-home_menu1 p,.st-key-home_menu2 p,
+  .st-key-home_menu1 b,.st-key-home_menu2 b{text-align:center!important}
+  .st-key-home_menu1 [data-testid="stButton"],
+  .st-key-home_menu2 [data-testid="stButton"]{max-width:240px!important;margin:10px auto 0!important}
+
+  /* CERITA HALINA */
+  .st-key-home_story [data-testid="stColumn"]{text-align:center!important}
+  .st-key-home_story .eb,.st-key-home_story .h2,
+  .st-key-home_story p,.st-key-home_story .panel{text-align:center!important}
+  .st-key-home_story .panel{padding:16px 18px!important}
+
+  /* CARA PENGAMBILAN and Self Pickup */
+  .st-key-home_pickup [data-testid="stColumn"]{text-align:center!important}
+  .st-key-home_pickup .eb,.st-key-home_pickup .h2,
+  .st-key-home_pickup p,.st-key-home_pickup .panel,
+  .st-key-home_pickup .pickup-highlight{text-align:center!important}
+  .st-key-home_pickup .panel,.st-key-home_pickup .pickup-highlight{
+    padding:18px!important;margin-left:auto!important;margin-right:auto!important;
+  }
+}
+
 </style>
 """.replace("__PRICE__", f"{PRICE:.2f}"),
     unsafe_allow_html=True,
@@ -1503,7 +1637,8 @@ def page_home():
     H(f'<div class="grid3 info"><div class="card"><span class="ic">{ICON_LEAF}</span><div><div class="h3">Bungkus Daun Pisang</div><span class="mut">Sentuhan tradisi</span></div></div><div class="card"><span class="ic">{ICON_COIN}</span><div><div class="h3">Harga Mesra</div><span class="mut">Hanya RM{PRICE:.2f} sebungkus</span></div></div><div class="card"><span class="ic">{ICON_PIN}</span><div><div class="h3">Preorder Mudah</div><span class="mut">Ambil sendiri esok pagi</span></div></div></div>')
 
     space(48)
-    H(f'<div class="eb">MENU KAMI</div><div class="h2">Ringkas, Sedap & Menyelerakan</div><p class="mut" style="margin:8px 0 18px">Pilih nasi lemak kegemaran anda. Setiap bungkus hanya RM{PRICE:.2f}.</p>')
+    with st.container(key="home_menu_intro"):
+        H(f'<div class="eb">MENU KAMI</div><div class="h2">Ringkas, Sedap & Menyelerakan</div><p class="mut" style="margin:8px 0 18px">Pilih nasi lemak kegemaran anda. Setiap bungkus hanya RM{PRICE:.2f}.</p>')
     cols = st.columns(2, gap="large")
     menu_images = [FOOD_IMAGE, FALLBACK_IMAGE]
     for i, (col, (name, desc)) in enumerate(zip(cols, MENU.items()), start=1):
