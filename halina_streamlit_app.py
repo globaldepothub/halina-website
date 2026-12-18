@@ -1558,6 +1558,17 @@ details div{color:#bdc8ba!important}
   }
 }
 
+
+/* MOBILE CTA: keep both hero actions side by side */
+@media (max-width:800px){
+  .st-key-herobtns{width:100%!important;max-width:420px!important;margin:22px auto 0!important}
+  .st-key-herobtns [data-testid="stHorizontalBlock"]{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:center!important;gap:10px!important;width:100%!important}
+  .st-key-herobtns [data-testid="stColumn"]{display:flex!important;flex:1 1 0!important;width:50%!important;min-width:0!important;max-width:50%!important}
+  .st-key-herobtns [data-testid="stVerticalBlock"]{width:100%!important}
+  .st-key-herobtns [data-testid="stButton"]{width:100%!important;margin:0!important}
+  .st-key-herobtns button{width:100%!important;min-width:0!important;height:auto!important;min-height:58px!important;padding:9px 7px!important;border-radius:15px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+  .st-key-herobtns button p{font-size:clamp(11px,3.2vw,13px)!important;line-height:1.2!important;letter-spacing:0!important;font-weight:800!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;margin:0!important}
+}
 </style>
 """.replace("__PRICE__", f"{PRICE:.2f}"),
     unsafe_allow_html=True,
