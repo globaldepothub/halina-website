@@ -486,6 +486,23 @@ input, textarea { color:#20271f !important; }
   .st-key-card_profit, .st-key-card_settings, .st-key-card_login { padding:22px; border-radius:24px; }
   .st-key-card_profit .h3, .st-key-card_settings .h3 { font-size:19px !important; }
 }
+
+/* Penyesuaian visual daripada kod laman rujukan Halina */
+.heroart { display:none; }
+.pickup-highlight { background:#d6aa55; color:#20271f; border-radius:22px; padding:28px; line-height:1.8; }
+.st-key-home_story, .st-key-home_pickup { width:100%; }
+.st-key-home_story img { border-radius:22px; }
+.st-key-home_menu1, .st-key-home_menu2 { background:#fff; border:1px solid #eee9d9; border-radius:22px; padding:16px; }
+.st-key-home_menu1 img, .st-key-home_menu2 img { border-radius:16px; aspect-ratio:16/10; object-fit:cover; }
+@media (max-width:640px) {
+ .heroart { display:block; }
+ .st-key-hero [data-testid="stHorizontalBlock"] { flex-direction:column-reverse !important; }
+ .st-key-home_story [data-testid="stHorizontalBlock"], .st-key-home_pickup [data-testid="stHorizontalBlock"] { flex-direction:column !important; gap:20px !important; }
+ .st-key-home_story [data-testid="stColumn"], .st-key-home_pickup [data-testid="stColumn"] { width:100% !important; flex:none !important; }
+ .st-key-home_menu1, .st-key-home_menu2 { padding:14px; margin-bottom:12px; }
+ .pickup-highlight { padding:24px 20px; border-radius:24px; }
+}
+
 </style>
 """.replace("__PRICE__", f"{PRICE:.2f}"),
     unsafe_allow_html=True,
@@ -549,59 +566,58 @@ def footer():
 # HALAMAN: UTAMA
 # =========================================================
 def page_home():
-    space(40)
+    # Hero utama: kandungan diadaptasi daripada laman rujukan Halina.
+    space(24)
     with st.container(key="hero"):
-        left, right = st.columns([1.1, 1], gap="large", vertical_alignment="center")
+        left, right = st.columns([1.05, 1], gap="large", vertical_alignment="center")
         with left:
-            H(
-                f"""<div class="eb">RASA TRADISI TELUK BAHANG</div>
-                <div class="h1">Nasi Lemak Daun Pisang, dari hati.</div>
-                <p class="lead">Ringkas, sedap dan mengenyangkan. Tempah hari ini, ambil esok pagi pada harga mesra RM{PRICE:.2f} sebungkus.</p>"""
-            )
+            H(f'<div class="eb">RASA TRADISI TELUK BAHANG</div><div class="h1">Nasi Lemak<br><span style="color:#d6aa55">Daun Pisang.</span></div><p class="lead">Nasi lemak ringkas, sedap dan mengenyangkan. Disediakan dengan penuh kasih untuk anda nikmati bersama keluarga.</p>')
             with st.container(key="herobtns"):
                 b1, b2 = st.columns(2)
-                b1.button("Tempah Sekarang", key="hero_order", type="primary", on_click=go, args=("menu",))
+                b1.button("🍃 Buat Tempahan", key="hero_order", type="primary", on_click=go, args=("menu",))
                 b2.button("Lihat Menu", key="hero_menu", type="primary", on_click=go, args=("menu",))
         with right:
-            # Ilustrasi khas untuk paparan telefon; gambar asal kekal untuk desktop.
-            H(f'''<div class="heroart" aria-label="Ilustrasi nasi lemak dengan telur dan sambal">
-              <svg viewBox="0 0 342 339" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="75" cy="52" r="88" fill="#58a34f" opacity=".55"/>
-                <ellipse cx="215" cy="203" rx="142" ry="74" fill="#faf7ed"/>
-                <ellipse cx="216" cy="204" rx="91" ry="43" fill="#b92720"/>
-                <ellipse cx="211" cy="149" rx="49" ry="30" fill="#f2bd4d"/>
-              </svg>
-              <span class="pchip"><b>RM{PRICE:.2f}</b> / bungkus</span>
-            </div>''')
+            H(f'<div class="heroart" aria-label="Ilustrasi nasi lemak"><svg viewBox="0 0 342 339" role="img" xmlns="http://www.w3.org/2000/svg"><circle cx="75" cy="52" r="88" fill="#58a34f" opacity=".55"/><ellipse cx="215" cy="203" rx="142" ry="74" fill="#faf7ed"/><ellipse cx="216" cy="204" rx="91" ry="43" fill="#b92720"/><ellipse cx="211" cy="149" rx="49" ry="30" fill="#f2bd4d"/></svg><span class="pchip"><b>RM{PRICE:.2f}</b> / bungkus</span></div>')
             with st.container(key="heroimg"):
                 st.image(FOOD_IMAGE, width="stretch")
 
     space(24)
-    H(
-        f"""<div class="grid3 info">
-        <div class="card"><span class="ic">{ICON_LEAF}</span><div><div class="h3">Bungkus Daun Pisang</div><span class="mut">Sentuhan tradisi, wangi dan segar.</span></div></div>
-        <div class="card"><span class="ic">{ICON_COIN}</span><div><div class="h3">Harga Mesra</div><span class="mut">Hanya RM{PRICE:.2f} sebungkus.</span></div></div>
-        <div class="card"><span class="ic">{ICON_PIN}</span><div><div class="h3">Ambil Sendiri</div><span class="mut">Esok, {PICKUP_TIME}, Teluk Bahang.</span></div></div></div>"""
-    )
+    H(f'<div class="grid3 info"><div class="card"><span class="ic">{ICON_LEAF}</span><div><div class="h3">Bungkus Daun Pisang</div><span class="mut">Sentuhan tradisi</span></div></div><div class="card"><span class="ic">{ICON_COIN}</span><div><div class="h3">Harga Mesra</div><span class="mut">Hanya RM{PRICE:.2f} sebungkus</span></div></div><div class="card"><span class="ic">{ICON_PIN}</span><div><div class="h3">Preorder Mudah</div><span class="mut">Ambil sendiri esok pagi</span></div></div></div>')
 
-    space(40)
-    H('<div class="eb">CARA TEMPAH</div><div class="h2">Tiga langkah mudah</div>')
-    space(8)
-    H(
-        f"""<div class="grid3 steps">
-        <div class="card"><div class="num">1</div><div class="h3">Pilih menu</div><span class="mut">Pilih nasi lemak dan bilangan bungkus.</span></div>
-        <div class="card"><div class="num">2</div><div class="h3">Hantar ke WhatsApp</div><span class="mut">Tempahan terus sampai ke pemilik untuk pengesahan.</span></div>
-        <div class="card"><div class="num">3</div><div class="h3">Ambil esok pagi</div><span class="mut">Datang ambil antara {PICKUP_TIME}.</span></div></div>"""
-    )
+    space(48)
+    H(f'<div class="eb">MENU KAMI</div><div class="h2">Ringkas, Sedap & Menyelerakan</div><p class="mut" style="margin:8px 0 18px">Pilih nasi lemak kegemaran anda. Setiap bungkus hanya RM{PRICE:.2f}.</p>')
+    cols = st.columns(2, gap="large")
+    menu_images = [FOOD_IMAGE, FALLBACK_IMAGE]
+    for i, (col, (name, desc)) in enumerate(zip(cols, MENU.items()), start=1):
+        with col:
+            with st.container(key=f"home_menu{i}"):
+                st.image(menu_images[i-1], width="stretch")
+                H(f'<div class="h3" style="font-size:20px;margin-top:8px">{escape(name)}</div><p class="mut">{escape(desc)}</p><b style="color:#153c27">RM{PRICE:.2f} / bungkus</b>')
+                st.button("Pilih Menu", key=f"home_choose_{i}", type="primary", on_click=go, args=("menu",), width="stretch")
 
-    space(40)
+    space(48)
+    with st.container(key="home_story"):
+        a, b = st.columns(2, gap="large", vertical_alignment="center")
+        with a:
+            if ABOUT_IMAGE:
+                st.image(ABOUT_IMAGE, width="stretch")
+            else:
+                H('<div class="ph">🍃 Halina Nasi Lemak Daun Pisang</div>')
+        with b:
+            H('<div class="eb">CERITA HALINA</div><div class="h2">Sarapan Tradisi, Dari Hati.</div><p class="mut" style="margin:14px 0">Halina Nasi Lemak Daun Pisang membawakan pilihan sarapan yang ringkas dan mesra untuk masyarakat sekitar Teluk Bahang.</p><p class="mut">Kami percaya makanan yang sedap tidak semestinya mahal. Sebab itu kami menyediakan pilihan nasi lemak pada harga RM2 sebungkus.</p><div class="panel pn15" style="margin-top:18px">Terima kasih kerana menyokong perniagaan kecil tempatan. 💚</div>')
+
+    space(48)
+    with st.container(key="home_pickup"):
+        x, y = st.columns(2, gap="large", vertical_alignment="center")
+        with x:
+            H(f'<div class="eb">CARA PENGAMBILAN</div><div class="h2">Tempah Hari Ini,<br>Ambil Esok Pagi.</div><p class="mut" style="margin:12px 0">Buat preorder lebih awal supaya pesanan anda dapat disediakan untuk pengambilan pada keesokan hari.</p><div class="panel"><b>🕗 {PICKUP_TIME}</b><br>Waktu pengambilan<br><br><b>📍 Teluk Bahang</b><br>Pengambilan sendiri</div>')
+        with y:
+            H('<div class="pickup-highlight"><div class="h3" style="font-size:26px">Self Pickup</div><p>Pengambilan dibuat di rumah pemilik. Alamat penuh akan diberikan melalui WhatsApp selepas tempahan disahkan.</p><p style="margin-top:12px"><b>Perhatian:</b> Tempahan hari ini adalah untuk pengambilan esok, antara 8:00 pagi hingga 10:00 pagi.</p></div>')
+
+    space(42)
     with st.container(key="cta_panel"):
-        H(
-            """<div class="h2" style="color:#fff;font-size:36px">Nikmati sarapan anda esok.</div>
-            <p style="color:#e8efe2;margin:12px 0 8px">Jangan lupa buat preorder hari ini. Hanya RM2 sebungkus!</p>"""
-        )
+        H('<div class="h2" style="color:#fff;font-size:36px">Nikmati Sarapan Anda Esok.</div><p style="color:#e8efe2;margin:12px 0 8px">Jangan lupa buat preorder hari ini. Hanya RM2 sebungkus!</p>')
         st.button("Tempah Sekarang", key="cta_order", type="primary", on_click=go, args=("menu",))
-
 
 # =========================================================
 # HALAMAN: MENU & TEMPAH
