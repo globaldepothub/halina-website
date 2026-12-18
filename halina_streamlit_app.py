@@ -1733,6 +1733,51 @@ details div{color:#bdc8ba!important}
 }
 
 
+/* HALINA MENU MOBILE FIX: center product image and price */
+.st-key-card_menu1 [data-testid="stImage"],
+.st-key-card_menu2 [data-testid="stImage"]{
+  display:flex!important;width:100%!important;max-width:100%!important;
+  justify-content:center!important;align-items:center!important;margin:0 auto!important;
+}
+.st-key-card_menu1 [data-testid="stImage"] > div,
+.st-key-card_menu2 [data-testid="stImage"] > div{
+  width:100%!important;max-width:100%!important;margin:0 auto!important;
+}
+.st-key-card_menu1 [data-testid="stImage"] img,
+.st-key-card_menu2 [data-testid="stImage"] img{
+  display:block!important;width:100%!important;max-width:100%!important;
+  height:205px!important;object-fit:cover!important;object-position:center center!important;
+  margin:0 auto!important;
+}
+.st-key-card_menu1 .menu-card-bottom,
+.st-key-card_menu2 .menu-card-bottom{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  text-align:center!important;
+}
+.st-key-card_menu1 .menu-card-bottom > div,
+.st-key-card_menu2 .menu-card-bottom > div{
+  width:100%!important;text-align:center!important;margin:0 auto!important;
+}
+.st-key-card_menu1 .menu-card-bottom small,
+.st-key-card_menu2 .menu-card-bottom small,
+.st-key-card_menu1 .menu-card-bottom strong,
+.st-key-card_menu2 .menu-card-bottom strong{
+  text-align:center!important;margin-left:auto!important;margin-right:auto!important;
+}
+.st-key-card_menu1 .menu-card-bottom .menu-leaf,
+.st-key-card_menu2 .menu-card-bottom .menu-leaf{display:none!important;}
+@media(max-width:800px){
+  .st-key-card_menu1 [data-testid="stImage"],
+  .st-key-card_menu2 [data-testid="stImage"]{width:100%!important;}
+  .st-key-card_menu1 [data-testid="stImage"] img,
+  .st-key-card_menu2 [data-testid="stImage"] img{
+    width:100%!important;max-width:100%!important;height:205px!important;
+    object-fit:cover!important;object-position:center center!important;
+  }
+  .st-key-card_menu1 .menu-card-bottom,
+  .st-key-card_menu2 .menu-card-bottom{justify-content:center!important;}
+}
+
 /* HALINA LAST-MILE FIX: top header button, price chip, pickup card */
 .pchip{
   left:50%!important;right:auto!important;transform:translateX(-50%)!important;
