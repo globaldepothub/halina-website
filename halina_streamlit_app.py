@@ -503,6 +503,88 @@ input, textarea { color:#20271f !important; }
  .pickup-highlight { padding:24px 20px; border-radius:24px; }
 }
 
+
+/* FINAL PHONE POLISH: gambar hero, teks kemas, butang premium */
+@media (max-width:640px) {
+  .st-key-hero [data-testid="stHorizontalBlock"] {
+    display:flex !important; flex-direction:column-reverse !important;
+    flex-wrap:nowrap !important; gap:22px !important; align-items:stretch !important;
+  }
+  .st-key-hero [data-testid="stColumn"] {
+    display:block !important; width:100% !important; min-width:0 !important;
+    flex:1 1 100% !important;
+  }
+  /* Guna foto nasi lemak sebenar pada telefon, bukan ilustrasi */
+  .heroart { display:none !important; }
+  .st-key-heroimg { display:block !important; width:100% !important; }
+  .st-key-heroimg [data-testid="stImage"] { width:100% !important; }
+  .st-key-heroimg img {
+    display:block !important; width:100% !important; height:260px !important;
+    aspect-ratio: 4 / 3 !important; object-fit:cover !important;
+    object-position:center 48% !important; border-radius:24px !important;
+  }
+  .st-key-hero .h1 {
+    font-size:clamp(34px, 9vw, 43px) !important;
+    line-height:1.08 !important; letter-spacing:-.7px !important;
+    overflow-wrap:normal !important; word-break:normal !important;
+  }
+  .st-key-hero .lead {
+    font-size:15px !important; line-height:1.55 !important;
+    margin:12px 0 18px !important; max-width:100% !important;
+  }
+  .st-key-herobtns { width:100% !important; }
+  .st-key-herobtns [data-testid="stHorizontalBlock"] {
+    display:flex !important; flex-direction:column !important;
+    flex-wrap:nowrap !important; gap:11px !important;
+  }
+  .st-key-herobtns [data-testid="stColumn"] {
+    width:100% !important; min-width:0 !important; flex:1 1 100% !important;
+  }
+  .st-key-herobtns [data-testid="stButton"],
+  .st-key-cta_order [data-testid="stButton"],
+  .st-key-hero_order [data-testid="stButton"],
+  .st-key-hero_menu [data-testid="stButton"] { width:100% !important; }
+  .st-key-herobtns button,
+  .st-key-cta_order button {
+    width:100% !important; min-height:52px !important; height:auto !important;
+    padding:11px 16px !important; border-radius:16px !important;
+    white-space:normal !important; overflow:visible !important;
+    box-sizing:border-box !important; line-height:1.2 !important;
+    box-shadow:0 7px 18px rgba(21,60,39,.16) !important;
+    transition:transform .18s ease, box-shadow .18s ease !important;
+  }
+  .st-key-herobtns button p,
+  .st-key-cta_order button p {
+    font-size:15px !important; line-height:1.25 !important;
+    font-weight:700 !important; white-space:normal !important;
+    overflow-wrap:anywhere !important; margin:0 !important;
+  }
+  .st-key-hero_order button,
+  .st-key-cta_order button {
+    background:linear-gradient(135deg,#e9c879 0%,#c9973f 100%) !important;
+    border:1px solid #c18e37 !important; color:#183b27 !important;
+    box-shadow:0 8px 20px rgba(166,119,37,.25), inset 0 1px 0 rgba(255,255,255,.5) !important;
+  }
+  .st-key-hero_order button p, .st-key-cta_order button p { color:#183b27 !important; }
+  .st-key-hero_menu button {
+    background:linear-gradient(135deg,#fff 0%,#f1f4e9 100%) !important;
+    border:1px solid #cbd5c1 !important; color:#153c27 !important;
+    box-shadow:0 6px 16px rgba(21,60,39,.09) !important;
+  }
+  .st-key-hero_menu button p { color:#153c27 !important; }
+  .st-key-cta_panel { padding:32px 20px !important; }
+  .st-key-cta_panel .h2 { font-size:25px !important; line-height:1.2 !important; }
+  .st-key-cta_panel p { font-size:14px !important; line-height:1.5 !important; }
+  .st-key-cta_order button { max-width:100% !important; }
+  .st-key-home_menu1 img, .st-key-home_menu2 img { width:100% !important; }
+}
+@media (hover:hover) {
+  .st-key-herobtns button:hover, .st-key-cta_order button:hover {
+    transform:translateY(-2px);
+    box-shadow:0 11px 24px rgba(21,60,39,.2) !important;
+  }
+}
+
 </style>
 """.replace("__PRICE__", f"{PRICE:.2f}"),
     unsafe_allow_html=True,
