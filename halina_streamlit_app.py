@@ -1685,6 +1685,53 @@ details div{color:#bdc8ba!important}
   }
 }
 
+/* FINAL FIX — HEADER TOP BOOKING BUTTON ONLY */
+.st-key-topnav_order [data-testid="stButton"]{width:auto!important;max-width:100%!important;margin-left:auto!important}
+.st-key-topnav_order button{
+  width:auto!important;min-width:0!important;max-width:100%!important;
+  min-height:43px!important;height:43px!important;padding:0 17px!important;
+  border-radius:999px!important;white-space:nowrap!important;
+}
+.st-key-topnav_order button p{
+  margin:0!important;font-size:12px!important;line-height:1!important;
+  font-weight:800!important;white-space:nowrap!important;word-break:keep-all!important;
+  overflow-wrap:normal!important;text-align:center!important;
+}
+@media(max-width:800px){
+  .st-key-topnav{padding:8px 0!important}
+  .st-key-topnav [data-testid="stHorizontalBlock"]{
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+    align-items:center!important;gap:6px!important;
+  }
+  .st-key-topnav [data-testid="stColumn"]:nth-child(1){
+    display:flex!important;flex:1 1 54%!important;width:54%!important;
+    min-width:0!important;max-width:54%!important;
+  }
+  .st-key-topnav [data-testid="stColumn"]:nth-child(2){display:none!important}
+  .st-key-topnav [data-testid="stColumn"]:nth-child(3){
+    display:flex!important;flex:0 0 46%!important;width:46%!important;
+    min-width:0!important;max-width:46%!important;justify-content:flex-end!important;
+  }
+  .halina-brand{gap:6px!important;min-width:0!important}
+  .brand-mark{width:34px!important;height:38px!important;font-size:29px!important;flex:0 0 34px!important}
+  .brand-words i{font-size:clamp(24px,7vw,30px)!important;letter-spacing:-1px!important}
+  .brand-words small{font-size:12px!important;margin-top:5px!important}
+  .st-key-topnav_order,.st-key-topnav_order [data-testid="stButton"]{
+    display:flex!important;width:auto!important;max-width:100%!important;
+    min-width:0!important;margin:0 0 0 auto!important;
+  }
+  .st-key-topnav_order button{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    width:auto!important;min-width:0!important;max-width:100%!important;
+    min-height:37px!important;height:37px!important;padding:0 11px!important;
+    border-radius:999px!important;white-space:nowrap!important;
+  }
+  .st-key-topnav_order button p{
+    font-size:clamp(10px,2.8vw,11px)!important;line-height:1!important;
+    white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;
+  }
+}
+
 </style>
 """.replace("__PRICE__", f"{PRICE:.2f}"),
     unsafe_allow_html=True,
