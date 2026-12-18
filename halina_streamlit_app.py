@@ -1,5 +1,6 @@
 import os
 from datetime import datetime, timedelta
+from html import escape
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
@@ -18,6 +19,7 @@ st.set_page_config(
 )
 
 # ---------- Tetapan asas (ubah di sini) ----------
+BRAND = "Halina Nasi Lemak Daun Pisang"
 WHATSAPP_NUMBER = "6019418139"  # kod negara + nombor, tanpa +
 PRICE = 2.00
 MAX_QUANTITY = 100
@@ -28,17 +30,18 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals()
 FALLBACK_IMAGE = "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1000&q=85"
 
 
-def pick_image(*names):
+def find_image(*names):
     for n in names:
         p = os.path.join(BASE_DIR, n)
         if os.path.exists(p):
             return p
-    return FALLBACK_IMAGE
+    return None
 
 
-FOOD_IMAGE = pick_image("halina-nasi-lemak.jpg")
-# Letak fail "halina-suasana.jpg" sebelah app.py kalau ada gambar gerai. Kalau tiada, gambar nasi lemak dipakai.
-ABOUT_IMAGE = pick_image("halina-suasana.jpg", "halina-nasi-lemak.jpg")
+FOOD_IMAGE = find_image("halina-nasi-lemak.jpg") or FALLBACK_IMAGE
+# Letak fail "halina-suasana.jpg" sebelah app.py kalau ada gambar gerai.
+# Kalau tiada, kotak hijau "Foto suasana / gerai" dipaparkan (ikut mockup).
+ABOUT_IMAGE = find_image("halina-suasana.jpg")
 
 MENU = {
     "Nasi Lemak Ikan Bilis Telur": "Nasi lemak bersama ikan bilis dan telur. Pilihan ringkas untuk sarapan pagi anda.",
@@ -46,15 +49,7 @@ MENU = {
 }
 STATUSES = {"pending": "Pending", "paid": "Paid", "delivered": "Delivered", "cancelled": "Batal"}
 STATUS_CLASS = {"pending": "p", "paid": "pd", "delivered": "dl", "cancelled": "cx"}
-CLOSED_REASONS = [
-    "Tempahan telah penuh buat masa ini.",
-    "Kami bercuti buat sementara waktu.",
-    "Tempahan ditutup atas sebab kecemasan.",
-    "Kami mempunyai urusan keluarga.",
-    "Tempahan ditutup buat sementara waktu.",
-]
-DAYS = ["Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu", "Ahad"]
-MONTHS = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"]
+DEFAULT_REASON = "Tempahan telah penuh buat masa ini."
 
 
 def secret(name, default=None):
@@ -69,7 +64,6 @@ ADMIN_PIN = str(secret("ADMIN_PIN", "1234"))
 NOW = datetime.now(ZoneInfo("Asia/Kuala_Lumpur"))
 TODAY = NOW.date()
 PICKUP_DATE = TODAY + timedelta(days=1)
-PICKUP_LABEL = f"{DAYS[PICKUP_DATE.weekday()]}, {PICKUP_DATE.day} {MONTHS[PICKUP_DATE.month - 1]} {PICKUP_DATE.year}"
 
 
 # ---------- Database (Supabase) ----------
@@ -87,7 +81,7 @@ def get_db():
 
 
 db = get_db()
-DEFAULT_SETTINGS = {"preorder_open": "true", "closed_reason": CLOSED_REASONS[0], "custom_message": "", "cost_per_pack": "0.00"}
+DEFAULT_SETTINGS = {"preorder_open": "true", "closed_reason": DEFAULT_REASON, "custom_message": "", "cost_per_pack": "0.00"}
 
 
 def load_settings():
@@ -122,6 +116,16 @@ def wa_number(phone):
     return "60" + d[1:] if d.startswith("0") else d
 
 
+def fmt_phone(phone):
+    """012-345 6789 (10 digit) atau 011-1234 5678 (11 digit). Lain-lain dibiar asal."""
+    d = "".join(c for c in str(phone) if c.isdigit())
+    if d.startswith("0") and len(d) == 10:
+        return f"{d[:3]}-{d[3:6]} {d[6:]}"
+    if d.startswith("0") and len(d) == 11:
+        return f"{d[:3]}-{d[3:7]} {d[7:]}"
+    return str(phone)
+
+
 # ---------- Session ----------
 for k, v in {"page": "home", "admin_ok": False, "last_order": None, "ofilter": "all"}.items():
     st.session_state.setdefault(k, v)
@@ -140,6 +144,10 @@ def set_filter(f):
     st.session_state.ofilter = f
 
 
+def save_cost():
+    save_settings({"cost_per_pack": f"{float(st.session_state.cost_input):.2f}"})
+
+
 def H(s):
     """Tulis HTML tanpa baris kosong / indent (supaya Markdown tak rosakkan)."""
     st.markdown("".join(line.strip() for line in s.strip().splitlines()), unsafe_allow_html=True)
@@ -149,18 +157,11 @@ def space(px):
     st.markdown(f'<div style="height:{px}px"></div>', unsafe_allow_html=True)
 
 
-def link_btn(label, url, key, **kw):
-    try:
-        return st.link_button(label, url, key=key, **kw)
-    except TypeError:
-        return st.link_button(label, url, **kw)
-
-
 # ---------- CSS ----------
 st.markdown(
     """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;800&family=Playfair+Display:wght@700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
 #MainMenu, footer, [data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"] { display:none !important; }
 html, body, .stApp, [data-testid="stMain"], [data-testid="stAppViewContainer"] { overflow-x:hidden; }
 html, body, .stApp, button, input, textarea, select, p, label { font-family:'DM Sans',sans-serif; }
@@ -169,7 +170,7 @@ html, body, .stApp, button, input, textarea, select, p, label { font-family:'DM 
 p { line-height:1.7; }
 
 /* ---- teks ---- */
-.logo { font-family:'Playfair Display',serif; font-weight:800; font-size:22px; color:#153c27; }
+.logo { font-family:'Playfair Display',serif; font-weight:800; font-size:21px; color:#153c27; white-space:nowrap; }
 .h1 { font-family:'Playfair Display',serif; font-weight:800; font-size:clamp(2.4rem,5vw,3.75rem); line-height:1.05; color:#153c27; margin:0; }
 .h2 { font-family:'Playfair Display',serif; font-weight:700; font-size:clamp(1.8rem,3.4vw,2.4rem); line-height:1.15; color:#153c27; margin:0; }
 .h3 { font-family:'Playfair Display',serif; font-weight:700; font-size:20px; color:#153c27; margin:0 0 4px; }
@@ -180,7 +181,8 @@ p { line-height:1.7; }
 /* ---- kad & panel ---- */
 .card { background:#fff; border-radius:20px; padding:24px; box-shadow:0 8px 28px rgba(21,60,39,.08); height:100%; }
 [class*="st-key-card"] { background:#fff; border-radius:20px; padding:24px; box-shadow:0 8px 28px rgba(21,60,39,.08); }
-.panel { background:#edf1df; border-radius:16px; padding:16px 20px; line-height:1.9; }
+.st-key-card_orders, .st-key-card_profit, .st-key-card_settings { border-radius:28px; padding:32px; }
+.panel { background:#edf1df; border-radius:20px; padding:18px 24px; line-height:1.9; }
 .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
 .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
 @media (max-width:800px) { .grid3, .grid4 { grid-template-columns:1fr; } }
@@ -189,14 +191,14 @@ p { line-height:1.7; }
 .pill.off { background:#f6dcd3; color:#7a2410; }
 .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 26px; border-radius:999px; background:#d6aa55; color:#153c27 !important; font-weight:800; text-decoration:none !important; font-size:16px; }
 .btn.g { background:#153c27; color:#fff !important; }
-.stat { background:#fff; border-radius:20px; padding:20px 24px; box-shadow:0 8px 28px rgba(21,60,39,.08); }
-.stat span { color:#566050; }
-.stat b { display:block; font-family:'Playfair Display',serif; font-size:32px; color:#153c27; margin-top:4px; }
+.stat { background:#fff; border-radius:24px; padding:22px 28px; box-shadow:0 8px 28px rgba(21,60,39,.08); }
+.stat span { color:#566050; font-size:17px; }
+.stat b { display:block; font-family:'Playfair Display',serif; font-size:34px; color:#153c27; margin-top:6px; }
 .stat.hl { background:#153c27; } .stat.hl span { color:#e8efe2; } .stat.hl b { color:#d6aa55; }
-.st { display:inline-block; font-weight:700; font-size:13px; padding:6px 12px; border-radius:999px; }
+.st { display:inline-block; font-weight:700; font-size:14px; padding:6px 14px; border-radius:999px; }
 .st.p { background:#fdebc8; color:#6b3f00; } .st.pd { background:#d9e8ff; color:#123a7a; }
 .st.dl { background:#dcefd4; color:#1d4a2b; } .st.cx { background:#e8e6df; color:#3d3d38; }
-.th { font-size:12px; letter-spacing:1px; font-weight:700; color:#566050; }
+.th { font-size:12px; letter-spacing:1.4px; font-weight:700; color:#3d4a3a; }
 
 /* ---- bar atas & footer (penuh lebar) ---- */
 .st-key-topnav, .st-key-sitefooter {
@@ -223,6 +225,7 @@ p { line-height:1.7; }
 .st-key-navtabs button:hover, .st-key-filtertabs button:hover { background:#e3f0d8 !important; }
 .st-key-navtabs button[kind="primary"], .st-key-navtabs button[data-testid="stBaseButton-primary"],
 .st-key-filtertabs button[kind="primary"], .st-key-filtertabs button[data-testid="stBaseButton-primary"] { background:#153c27 !important; color:#fff !important; }
+.st-key-filtertabs { margin-bottom:14px; }
 
 /* ---- butang umum ---- */
 [data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button, [data-testid="stDownloadButton"] button, [data-testid="stLinkButton"] a {
@@ -233,8 +236,6 @@ p { line-height:1.7; }
 [data-testid="stButton"] button[kind="primary"] p, [data-testid="stFormSubmitButton"] button p { color:#fff !important; }
 .st-key-hero_order button, .st-key-cta_order button { background:#d6aa55 !important; border-color:#d6aa55 !important; color:#153c27 !important; }
 .st-key-hero_order button p, .st-key-cta_order button p { color:#153c27 !important; }
-.st-key-ordercard [data-testid="stLinkButton"] a { background:#d6aa55 !important; border:0 !important; color:#153c27 !important; min-height:44px; }
-.st-key-ordercard [data-testid="stLinkButton"] a p { color:#153c27 !important; }
 
 /* ---- panel gelap CTA ---- */
 .st-key-cta_panel { background:#153c27; border-radius:24px; padding:40px; text-align:center; }
@@ -244,19 +245,46 @@ p { line-height:1.7; }
 [data-testid="stImage"] img { border-radius:20px; }
 .st-key-heroimg img { aspect-ratio:5/4; object-fit:cover; }
 [class*="st-key-card_menu"] img { aspect-ratio:16/10; object-fit:cover; }
-.st-key-aboutimg img { aspect-ratio:4/3; object-fit:cover; }
+.st-key-aboutimg img { aspect-ratio:4/3; object-fit:cover; border-radius:24px; }
+.ph { aspect-ratio:4/3; background:#dfe6cd; border-radius:24px; display:flex; align-items:center; justify-content:center; color:#28583a; font-weight:600; font-size:18px; }
 
 /* ---- borang ---- */
-[data-testid="stForm"] { background:#fff; border:0 !important; border-radius:20px; padding:32px; box-shadow:0 8px 28px rgba(21,60,39,.08); }
-[data-baseweb="input"], [data-baseweb="base-input"], [data-baseweb="textarea"], [data-baseweb="select"] > div { background:#fff !important; border-radius:12px !important; }
+[data-testid="stForm"] { background:#fff; border:0 !important; border-radius:28px; padding:36px; box-shadow:0 8px 28px rgba(21,60,39,.08); }
+[data-baseweb="input"], [data-baseweb="base-input"], [data-baseweb="textarea"], [data-baseweb="select"] > div { background:#fff !important; border-radius:14px !important; }
 [data-baseweb="input"], [data-baseweb="textarea"], [data-baseweb="select"] > div { border:1px solid #cfd6c0 !important; }
 input, textarea { color:#20271f !important; }
 [data-testid="stWidgetLabel"] p { font-weight:600; font-size:14px; }
+[data-testid="stNumberInputStepDown"], [data-testid="stNumberInputStepUp"] { display:none !important; }
 
-/* ---- jadual tempahan admin ---- */
-.st-key-orderhead { background:#f4f1e4; border-radius:12px; padding:10px 12px; }
-.st-key-ordertotal { background:#f4f1e4; border-radius:12px; padding:10px 12px; }
-[class*="st-key-orow"] { border-bottom:1px solid #eee9d9; padding:6px 12px; }
+/* ---- admin: jadual tempahan ---- */
+.st-key-card_orders { gap:0 !important; }
+.st-key-ordercard, .st-key-orderhead, .st-key-ordertotal, [class*="st-key-orow"] { gap:0 !important; }
+.st-key-orderhead, .st-key-ordertotal { background:#f4f1e4; }
+.st-key-orderhead { border-radius:12px 12px 0 0; }
+.st-key-ordertotal { border-radius:0 0 12px 12px; }
+[class*="st-key-orow"] { border-bottom:1px solid #eee9d9; }
+.st-key-orderhead [data-testid="stHorizontalBlock"], .st-key-ordertotal [data-testid="stHorizontalBlock"], [class*="st-key-orow"] [data-testid="stHorizontalBlock"] { gap:0 !important; align-items:stretch !important; }
+.st-key-orderhead [data-testid="stColumn"], .st-key-ordertotal [data-testid="stColumn"], [class*="st-key-orow"] [data-testid="stColumn"] { padding:0 !important; }
+.st-key-orderhead [data-testid="stColumn"] > [data-testid="stVerticalBlock"],
+.st-key-ordertotal [data-testid="stColumn"] > [data-testid="stVerticalBlock"],
+[class*="st-key-orow"] [data-testid="stColumn"] > [data-testid="stVerticalBlock"] { justify-content:center; height:100%; padding:14px 10px; gap:0 !important; }
+.st-key-orderhead [data-testid="stColumn"] > [data-testid="stVerticalBlock"],
+.st-key-ordertotal [data-testid="stColumn"] > [data-testid="stVerticalBlock"] { padding:14px 10px; }
+.st-key-orderhead [data-testid="stColumn"]:first-child > [data-testid="stVerticalBlock"],
+.st-key-ordertotal [data-testid="stColumn"]:first-child > [data-testid="stVerticalBlock"],
+[class*="st-key-orow"] [data-testid="stColumn"]:first-child > [data-testid="stVerticalBlock"] { padding-left:20px; }
+[class*="st-key-orow"] [data-testid="stColumn"]:first-child { background:#f4f1e4; }
+.cell { font-size:16px; color:#20271f; line-height:1.4; }
+.cell small { display:block; color:#566050; font-size:12px; margin-top:2px; }
+.cname { font-weight:700; font-size:14px; letter-spacing:1.5px; color:#3d4a3a; }
+.hub { display:inline-block; margin-left:10px; vertical-align:middle; background:#d6aa55; color:#153c27 !important; font-weight:800; font-size:15px; text-decoration:none !important; padding:11px 20px; border-radius:999px; white-space:nowrap; }
+[class*="st-key-orow"] [data-testid="stButton"] button { min-height:0 !important; padding:8px 18px !important; line-height:1.25; }
+[class*="st-key-orow"] [data-testid="stButton"] button p { font-size:15px; }
+[class*="st-key-orow"] [data-testid="stButton"] button[kind="secondary"], [class*="st-key-orow"] [data-testid="stButton"] button[data-testid="stBaseButton-secondary"] { background:transparent !important; border:0 !important; color:#8a3a22 !important; padding:4px 8px !important; }
+
+/* ---- admin: tetapan ---- */
+.st-key-togglewrap label { width:100%; flex-direction:row-reverse; justify-content:space-between; align-items:center; }
+.st-key-togglewrap label p { font-weight:800; font-size:18px; color:#153c27; }
 </style>
 """,
     unsafe_allow_html=True,
@@ -268,9 +296,9 @@ input, textarea { color:#20271f !important; }
 # =========================================================
 def public_nav():
     with st.container(key="topnav"):
-        c1, c2, c3 = st.columns([1.3, 5, 1.7], vertical_alignment="center")
+        c1, c2, c3 = st.columns([3.1, 4.6, 1.8], vertical_alignment="center")
         with c1:
-            H('<span class="logo">Halina</span>')
+            H(f'<span class="logo">{BRAND}</span>')
         with c2:
             with st.container(key="navtabs"):
                 items = [("home", "Utama"), ("menu", "Menu & Tempah"), ("about", "Tentang & Soalan Lazim")]
@@ -285,12 +313,11 @@ def public_nav():
 
 def admin_nav():
     with st.container(key="topnav"):
-        c1, c2, c3 = st.columns([4, 1.3, 1.3], vertical_alignment="center")
+        c1, c2 = st.columns([5, 1.1], vertical_alignment="center")
         with c1:
-            H('<span class="logo">Halina · Panel Admin</span>')
+            H(f'<span class="logo">{BRAND} · Panel Admin</span>')
         if st.session_state.admin_ok:
-            c2.button("Lihat Laman", key="adm_site", on_click=go, args=("home",), width="stretch")
-            if c3.button("Log Keluar", key="adm_out", type="primary", width="stretch"):
+            if c2.button("Log Keluar", key="adm_out", type="primary", width="stretch"):
                 st.session_state.admin_ok = False
                 st.session_state.page = "home"
                 st.query_params.clear()
@@ -301,7 +328,7 @@ def footer():
     with st.container(key="sitefooter"):
         H(
             f"""<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-            <div><div class="h3" style="font-size:20px">Halina Nasi Lemak Daun Pisang</div>
+            <div><div class="h3" style="font-size:20px">{BRAND}</div>
             <div class="mut" style="font-size:14px">Teluk Bahang, Pulau Pinang · WhatsApp 019-419 8139</div></div>
             <a class="btn g" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank">WhatsApp Kami</a></div>"""
         )
@@ -372,11 +399,12 @@ def page_menu():
         H(
             f"""<div class="eb">TEMPAHAN ONLINE</div><div class="h2" style="font-size:36px">Tempah nasi lemak anda</div>
             <p class="mut" style="margin:12px 0 20px">Pesanan dihantar terus ke WhatsApp pemilik untuk pengesahan.</p>
-            <div class="panel"><b>Tarikh pickup:</b> {PICKUP_LABEL}<br><b>Waktu:</b> {PICKUP_TIME}<br><b>Alamat penuh:</b> diberikan selepas pengesahan</div>"""
+            <div class="panel"><b>Tarikh pickup:</b> Esok (dikemas kini automatik)<br><b>Waktu:</b> {PICKUP_TIME}<br><b>Alamat penuh:</b> diberikan selepas pengesahan</div>"""
         )
     with form_col:
         if not is_open:
-            H(f'<div class="panel"><b>🌿 Tempahan ditutup sementara</b><br>{settings["closed_reason"]} {settings["custom_message"]}</div>')
+            msg = escape(f'{settings["closed_reason"]} {settings["custom_message"]}'.strip())
+            H(f'<div class="panel"><b>🌿 Tempahan ditutup sementara</b><br>{msg}</div>')
             return
         with st.form("booking_form"):
             c1, c2 = st.columns(2)
@@ -444,8 +472,11 @@ def page_about():
     space(40)
     a1, a2 = st.columns(2, gap="large", vertical_alignment="center")
     with a1:
-        with st.container(key="aboutimg"):
-            st.image(ABOUT_IMAGE, width="stretch")
+        if ABOUT_IMAGE:
+            with st.container(key="aboutimg"):
+                st.image(ABOUT_IMAGE, width="stretch")
+        else:
+            H('<div class="ph">Foto suasana / gerai</div>')
     with a2:
         H(
             """<div class="eb">CERITA HALINA</div><div class="h2" style="font-size:40px">Sarapan tradisi, dari hati.</div>
@@ -466,8 +497,8 @@ def page_about():
 
     space(40)
     H(
-        f"""<div style="background:#153c27;border-radius:24px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
-        <div><div class="h3" style="color:#fff;font-size:26px">Halina Nasi Lemak Daun Pisang</div>
+        f"""<div style="background:#153c27;border-radius:28px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+        <div><div class="h3" style="color:#fff;font-size:26px">{BRAND}</div>
         <p style="color:#e8efe2;margin:0">Berhampiran Pasar Teluk Bahang, Jalan Hassan Abbas, 11050 Teluk Bahang, Pulau Pinang.</p></div>
         <a class="btn" href="{MAPS_URL}" target="_blank">Lihat Peta →</a></div>"""
     )
@@ -501,10 +532,13 @@ def page_login():
 # =========================================================
 # HALAMAN: ADMIN
 # =========================================================
+ORDER_COLS = [14, 24, 16, 7, 11, 11, 12, 5]
+
+
 def page_admin():
     admin_nav()
-    space(32)
-    H('<div class="eb">ADMIN</div><div class="h2" style="font-size:38px">Tempahan pelanggan</div><p class="mut" style="margin-top:6px">Semak siapa yang tempah, hubungi mereka di WhatsApp dan kemas kini status.</p>')
+    space(40)
+    H('<div class="eb">ADMIN</div><div class="h2" style="font-size:44px">Tempahan pelanggan</div><p class="mut" style="margin-top:10px;font-size:17px">Semak siapa yang tempah, hubungi mereka di WhatsApp dan kemas kini status.</p>')
     if not db:
         st.error("Database belum disambung. Tambah SUPABASE_URL dan SUPABASE_KEY dalam Streamlit secrets (lihat setup.sql).")
         return
@@ -533,12 +567,11 @@ def page_admin():
         <div class="stat"><span>Jualan (Paid + Delivered)</span><b>RM{sales:.2f}</b></div>
         <div class="stat hl"><span>Untung bersih</span><b>RM{profit:.2f}</b></div></div>"""
     )
-    space(16)
+    space(24)
 
     counts = df["status"].value_counts()
     flt = st.session_state.ofilter
     view = df if flt == "all" else df[df["status"] == flt]
-    ratios = [1.5, 2.3, 1.7, 0.6, 1.1, 1.1, 1.7, 0.8]
 
     with st.container(key="card_orders"):
         with st.container(key="filtertabs"):
@@ -546,26 +579,25 @@ def page_admin():
             for col, (k, label) in zip(st.columns(len(opts)), opts):
                 col.button(label, key=f"flt_{k}", type="primary" if flt == k else "secondary", on_click=set_filter, args=(k,))
         with st.container(key="orderhead"):
-            for c, t in zip(st.columns(ratios), ["PELANGGAN", "WHATSAPP", "MENU", "QTY", "JUMLAH", "STATUS", "TINDAKAN", ""]):
-                c.markdown(f'<span class="th">{t}</span>', unsafe_allow_html=True)
+            for c, t in zip(st.columns(ORDER_COLS), ["PELANGGAN", "WHATSAPP", "MENU", "QTY", "JUMLAH", "STATUS", "TINDAKAN", ""]):
+                c.markdown(f'<div class="th">{t}</div>', unsafe_allow_html=True)
         if view.empty:
             st.info("Tiada tempahan di sini.")
         with st.container(key="ordercard"):
             for _, o in view.iterrows():
                 oid, status = int(o["id"]), o["status"]
                 with st.container(key=f"orow_{oid}"):
-                    c = st.columns(ratios, vertical_alignment="center")
-                    when = pd.to_datetime(o["created_at"], utc=True).tz_convert("Asia/Kuala_Lumpur").strftime("%d/%m %H:%M")
-                    c[0].markdown(f'<b>{o["customer_name"]}</b><br><span class="mut" style="font-size:12px">#{oid} · {when}</span>', unsafe_allow_html=True)
-                    p1, p2 = c[1].columns([1.5, 1], vertical_alignment="center")
-                    p1.write(o["phone"])
-                    with p2:
-                        link_btn("Hubungi", f"https://wa.me/{wa_number(o['phone'])}", key=f"wa_{oid}")
+                    c = st.columns(ORDER_COLS)
+                    c[0].markdown(f'<div class="cname">{escape(str(o["customer_name"]))}</div>', unsafe_allow_html=True)
+                    c[1].markdown(
+                        f'<div class="cell">{escape(fmt_phone(o["phone"]))}<a class="hub" href="https://wa.me/{wa_number(o["phone"])}" target="_blank">Hubungi</a></div>',
+                        unsafe_allow_html=True,
+                    )
                     note = o.get("notes")
-                    extra = f'<br><span class="mut" style="font-size:12px">📝 {note}</span>' if pd.notna(note) and str(note).strip() else ""
-                    c[2].markdown(f'{o["menu"]}{extra}', unsafe_allow_html=True)
-                    c[3].write(int(o["quantity"]))
-                    c[4].write(f"RM{float(o['total']):.2f}")
+                    extra = f"<small>📝 {escape(str(note))}</small>" if pd.notna(note) and str(note).strip() else ""
+                    c[2].markdown(f'<div class="cell">{escape(str(o["menu"]))}{extra}</div>', unsafe_allow_html=True)
+                    c[3].markdown(f'<div class="cell">{int(o["quantity"])}</div>', unsafe_allow_html=True)
+                    c[4].markdown(f'<div class="cell">RM{float(o["total"]):.2f}</div>', unsafe_allow_html=True)
                     c[5].markdown(f'<span class="st {STATUS_CLASS.get(status, "p")}">{STATUSES.get(status, status)}</span>', unsafe_allow_html=True)
                     if status == "pending" and c[6].button("Tandakan Paid", key=f"paid_{oid}", type="primary"):
                         set_status(oid, "paid"); st.rerun()
@@ -576,35 +608,32 @@ def page_admin():
                     if status in ("pending", "paid") and c[7].button("Batal", key=f"can_{oid}"):
                         set_status(oid, "cancelled"); st.rerun()
         with st.container(key="ordertotal"):
-            tc = st.columns(ratios)
-            tc[0].markdown("**Jumlah**")
-            tc[3].markdown(f"**{int(view['quantity'].sum())}**")
-            tc[4].markdown(f"**RM{float(view['total'].sum()):.2f}**")
+            tc = st.columns(ORDER_COLS)
+            tc[0].markdown('<div class="cell"><b>Jumlah</b></div>', unsafe_allow_html=True)
+            tc[3].markdown(f'<div class="cell"><b>{int(view["quantity"].sum())}</b></div>', unsafe_allow_html=True)
+            tc[4].markdown(f'<div class="cell"><b>RM{float(view["total"].sum()):.2f}</b></div>', unsafe_allow_html=True)
 
     space(24)
     p1, p2 = st.columns(2, gap="large")
     with p1:
         with st.container(key="card_profit"):
-            H('<div class="h3" style="font-size:24px">Kiraan untung</div><p class="mut" style="margin:6px 0 8px">Hanya tempahan Paid dan Delivered dikira.</p>')
-            new_cost = st.number_input("Kos sebungkus (RM)", min_value=0.0, value=cost_per_pack, step=0.05, format="%.2f")
-            if st.button("Simpan kos", key="save_cost"):
-                save_settings({"cost_per_pack": f"{new_cost:.2f}"}); st.rerun()
+            H('<div class="h3" style="font-size:28px">Kiraan untung</div><p class="mut" style="margin:6px 0 14px">Hanya tempahan Paid dan Delivered dikira.</p>')
+            st.number_input("Kos sebungkus (RM)", min_value=0.0, value=cost_per_pack, step=0.05, format="%.2f", key="cost_input", on_change=save_cost)
             H(
-                f"""<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
-                <div style="display:flex;justify-content:space-between"><span>Jualan</span><b>RM{sales:.2f}</b></div>
-                <div style="display:flex;justify-content:space-between"><span>Kos ({packs} bungkus × RM{cost_per_pack:.2f})</span><b>RM{cost:.2f}</b></div>
-                <div style="display:flex;justify-content:space-between;border-top:1px solid #e6e2d2;padding-top:10px;font-size:20px"><b>Untung bersih</b><b style="color:#153c27">RM{profit:.2f}</b></div></div>"""
+                f"""<div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+                <div style="display:flex;justify-content:space-between;font-size:17px"><span>Jualan</span><b>RM{sales:.2f}</b></div>
+                <div style="display:flex;justify-content:space-between;font-size:17px"><span>Kos ({packs} bungkus × RM{cost_per_pack:.2f})</span><b>RM{cost:.2f}</b></div>
+                <div style="display:flex;justify-content:space-between;border-top:1px solid #e6e2d2;padding-top:14px;font-size:26px"><b>Untung bersih</b><b style="color:#153c27">RM{profit:.2f}</b></div></div>"""
             )
-            st.download_button("Muat turun semua tempahan (CSV)", df.to_csv(index=False).encode("utf-8"), "tempahan-halina.csv", "text/csv")
     with p2:
         with st.container(key="card_settings"):
-            H('<div class="h3" style="font-size:24px">Tetapan tempahan</div><p class="mut" style="margin:6px 0 8px">Buka atau tutup tempahan di laman pelanggan.</p>')
-            open_choice = st.toggle("Buka tempahan", value=is_open)
-            cur = settings["closed_reason"]
-            reason = st.selectbox("Sebab penutupan", CLOSED_REASONS, index=CLOSED_REASONS.index(cur) if cur in CLOSED_REASONS else 0)
-            extra_msg = st.text_input("Mesej tambahan (pilihan)", value=settings["custom_message"])
+            H('<div class="h3" style="font-size:28px">Tetapan tempahan</div><p class="mut" style="margin:6px 0 14px">Buka atau tutup tempahan di laman pelanggan.</p>')
+            with st.container(key="togglewrap"):
+                open_choice = st.toggle("Buka tempahan", value=is_open, key="toggle_open")
+            reason = st.text_input("Sebab penutupan", value=settings["closed_reason"], key="reason_input")
+            space(4)
             if st.button("Simpan Tetapan", key="save_settings", type="primary", width="stretch"):
-                save_settings({"preorder_open": "true" if open_choice else "false", "closed_reason": reason, "custom_message": extra_msg})
+                save_settings({"preorder_open": "true" if open_choice else "false", "closed_reason": reason.strip() or DEFAULT_REASON})
                 st.rerun()
     space(40)
 
