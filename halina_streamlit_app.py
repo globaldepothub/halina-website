@@ -1581,6 +1581,27 @@ details div{color:#bdc8ba!important}
   .st-key-herobtns button p,.st-key-herobtns button[kind="primary"] p,.st-key-herobtns button[kind="secondary"] p,.st-key-herobtns button[data-testid="stBaseButton-primary"] p,.st-key-herobtns button[data-testid="stBaseButton-secondary"] p{font-size:clamp(11px,3.1vw,13px)!important;line-height:1.2!important;letter-spacing:0!important;font-weight:800!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;color:#183b28!important;margin:0!important}
 }
 
+
+/* PHONE: remove the two hero buttons; refine the top booking button */
+@media (max-width:800px){
+  .st-key-herobtns{display:none!important}
+  .st-key-topnav [data-testid="stColumn"]:nth-child(3){
+    flex:0 0 112px!important;width:112px!important;min-width:112px!important;max-width:112px!important;
+  }
+  .st-key-topnav_order,.st-key-topnav_order [data-testid="stButton"],.st-key-topnav_order button{
+    width:100%!important;min-width:0!important;max-width:112px!important;
+  }
+  .st-key-topnav_order button{
+    min-height:40px!important;height:40px!important;padding:0 8px!important;border-radius:12px!important;
+    background:linear-gradient(135deg,#f1d28d 0%,#d6aa55 100%)!important;
+    border:1px solid #c99a48!important;
+    box-shadow:0 4px 11px rgba(171,126,43,.18),inset 0 1px 0 rgba(255,255,255,.65)!important;
+  }
+  .st-key-topnav_order button p{
+    margin:0!important;font-size:10px!important;line-height:1.1!important;font-weight:800!important;
+    letter-spacing:.1px!important;color:#183b28!important;white-space:normal!important;text-align:center!important;
+  }
+}
 </style>
 """.replace("__PRICE__", f"{PRICE:.2f}"),
     unsafe_allow_html=True,
