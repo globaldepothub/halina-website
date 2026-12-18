@@ -143,7 +143,7 @@ st.markdown(
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;800&family=Playfair+Display:wght@700;800&display=swap');
 html, body, [class*="css"] { font-family:'DM Sans',sans-serif; }
 .stApp { background:#faf7ed; color:#20271f; }
-.block-container { max-width:1160px; padding-top:1.2rem; padding-bottom:3rem; }
+.block-container { max-width:1160px; padding-top:4.5rem !important; padding-bottom:3rem; }
 h1,h2,h3,h4 { font-family:'Playfair Display',serif !important; color:#153c27; }
 footer, #MainMenu { visibility:hidden; }
 .logo { font-family:'Playfair Display',serif; font-weight:800; font-size:26px; color:#153c27; }
@@ -166,10 +166,12 @@ footer, #MainMenu { visibility:hidden; }
 .st { display:inline-block; font-weight:700; font-size:13px; padding:5px 12px; border-radius:999px; }
 .st-pending { background:#fdebc8; color:#6b3f00; } .st-paid { background:#d9e8ff; color:#123a7a; }
 .st-delivered { background:#dcefd4; color:#1d4a2b; } .st-cancelled { background:#e8e6df; color:#3d3d38; }
-.stTabs [data-baseweb="tab-list"] { gap:6px; flex-wrap:wrap; }
-.stTabs [data-baseweb="tab"] { border-radius:999px; padding:10px 18px; height:auto; font-weight:600; color:#28583a; }
-.stTabs [aria-selected="true"] { background:#153c27; color:#fff !important; }
-.stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display:none; }
+.stTabs [data-baseweb="tab-list"] { gap:8px !important; flex-wrap:wrap; border-bottom:0 !important; }
+.stTabs button[data-baseweb="tab"] { border-radius:999px !important; padding:10px 20px !important; height:auto !important; min-height:44px; background:transparent; color:#28583a !important; }
+.stTabs button[data-baseweb="tab"] p { font-size:15px; font-weight:600; margin:0; color:inherit !important; }
+.stTabs button[data-baseweb="tab"]:hover { background:#e3f0d8 !important; }
+.stTabs button[data-baseweb="tab"][aria-selected="true"] { background:#153c27 !important; color:#fff !important; }
+.stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display:none !important; }
 [data-testid="stImage"] img { border-radius:20px; }
 .stButton > button, .stLinkButton > a, .stFormSubmitButton > button, .stDownloadButton > button { border-radius:999px !important; font-weight:800 !important; }
 .stButton > button[kind="primary"], .stFormSubmitButton > button[kind="primary"], .stLinkButton > a[kind="primary"] { background:#153c27 !important; border-color:#153c27 !important; color:#fff !important; }
@@ -186,9 +188,9 @@ with h2:
     badge = '<span class="pill">● Tempahan Dibuka</span>' if is_open else '<span class="pill off">● Tempahan Ditutup</span>'
     st.markdown(f'<div style="text-align:right">{badge}</div>', unsafe_allow_html=True)
 
-tab_names = ["🏠 Utama", "🍽️ Menu & Tempah", "ℹ️ Tentang & Soalan Lazim"]
+tab_names = ["Utama", "Menu & Tempah", "Tentang & Soalan Lazim"]
 if st.session_state.admin_logged_in:
-    tab_names.append("🔐 Admin")
+    tab_names.append("Admin")
 tabs = st.tabs(tab_names)
 
 # =========================================================
@@ -499,7 +501,7 @@ with fr:
             if ADMIN_PIN == "1234":
                 st.caption("⚠️ PIN masih 1234. Tukar ADMIN_PIN dalam secrets sebelum guna.")
         else:
-            st.success("Admin sedang log masuk. Buka tab 🔐 Admin di atas.")
+            st.success("Admin sedang log masuk. Buka tab Admin di atas.")
             if st.button("Log keluar", use_container_width=True):
                 st.session_state.admin_logged_in = False
                 st.rerun()
