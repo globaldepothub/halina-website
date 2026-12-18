@@ -1732,6 +1732,50 @@ details div{color:#bdc8ba!important}
   }
 }
 
+
+/* HALINA LAST-MILE FIX: top header button, price chip, pickup card */
+.pchip{
+  left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  justify-content:center!important;text-align:center!important;
+}
+.st-key-home_pickup .pickup-highlight{
+  margin-top:14px!important;
+}
+@media(max-width:800px){
+  /* Reserve enough real width for the complete header label. */
+  .st-key-topnav [data-testid="stHorizontalBlock"]{
+    display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;
+  }
+  .st-key-topnav [data-testid="stColumn"]:nth-child(1){
+    flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;
+  }
+  .st-key-topnav [data-testid="stColumn"]:nth-child(2){display:none!important}
+  .st-key-topnav [data-testid="stColumn"]:nth-child(3){
+    display:flex!important;flex:0 0 154px!important;width:154px!important;
+    min-width:154px!important;max-width:154px!important;justify-content:flex-end!important;
+  }
+  .st-key-topnav_order,
+  .st-key-topnav_order [data-testid="stButton"]{
+    display:flex!important;width:154px!important;min-width:154px!important;
+    max-width:154px!important;margin:0!important;
+  }
+  .st-key-topnav_order button{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:154px!important;min-width:154px!important;max-width:154px!important;
+    height:40px!important;min-height:40px!important;padding:0 10px!important;
+    box-sizing:border-box!important;white-space:nowrap!important;overflow:visible!important;
+  }
+  .st-key-topnav_order button p{
+    display:block!important;width:auto!important;max-width:none!important;
+    margin:0!important;padding:0!important;font-size:11px!important;
+    line-height:1!important;font-weight:850!important;letter-spacing:0!important;
+    white-space:nowrap!important;word-break:keep-all!important;
+    overflow-wrap:normal!important;text-align:center!important;
+  }
+  .pchip{left:50%!important;transform:translateX(-50%)!important;}
+  .st-key-home_pickup .pickup-highlight{margin-top:16px!important;}
+}
+
 </style>
 """.replace("__PRICE__", f"{PRICE:.2f}"),
     unsafe_allow_html=True,
@@ -1755,7 +1799,7 @@ def public_nav():
                 for idx, (col, (k, label)) in enumerate(zip(nav_cols, items)):
                     col.button(label, key=f"nav_{k}_{idx}", type="primary" if st.session_state.page == k and idx < 3 else "secondary", on_click=go, args=(k,))
         with c3:
-            st.button("🛒  Tempah Sekarang", key="topnav_order", type="primary", on_click=go, args=("menu",), use_container_width=True)
+            st.button("Tempah Sekarang", key="topnav_order", type="primary", on_click=go, args=("menu",), use_container_width=True)
     with st.container(key="mnav"):
         mitems = [("home", "Utama"), ("menu", "Menu"), ("about", "Tentang")]
         if st.session_state.admin_ok:
