@@ -28,6 +28,7 @@ MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Pasar+Teluk+Bahang+P
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
 FALLBACK_IMAGE = "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1000&q=85"
+HERO_BACKGROUND = "https://images.squarespace-cdn.com/content/v1/5a6bc416a9db092faf63baf0/1643673361389-OEXZO0ASH2L0VTEA868E/0C2A1010%2Bcopy.jpg?format=2000w"
 
 
 def find_image(*names):
@@ -157,7 +158,7 @@ def space(px):
     st.markdown(f'<div class="sp" style="--h:{px}px;height:var(--h)"></div>', unsafe_allow_html=True)
 
 
-LOGO_HTML = f'<span class="brw"><span class="mk">H</span><span class="logo">Halina Nasi Lemak <br class="mbr">Daun Pisang</span></span>'
+LOGO_HTML = '<span class="brand-lockup"><span class="brand-name">HALINA</span><span class="brand-tag">NASI LEMAK DAUN PISANG</span></span>'
 ICON_LEAF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#153c27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>'
 ICON_COIN = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#153c27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1-1.3-1.8-3-1.8s-3 .8-3 1.8 1.3 1.6 3 2.2 3 1.2 3 2.3-1.3 1.8-3 1.8-3-.8-3-1.8"/></svg>'
 ICON_PIN = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#153c27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'
@@ -487,6 +488,89 @@ input, textarea { color:#20271f !important; }
   .st-key-card_profit .h3, .st-key-card_settings .h3 { font-size:19px !important; }
 }
 
+
+/* =========================================================
+   HALINA LANDING HERO — meniru website rujukan
+   ========================================================= */
+.stApp { background:#f8f5eb; }
+.block-container { max-width:1160px !important; padding:0 32px !important; }
+.st-key-topnav {
+  position:absolute !important; top:0; left:0; z-index:50;
+  width:100vw !important; max-width:100vw !important;
+  margin:0 !important; padding:18px max(28px, calc((100vw - 1332px)/2)) !important;
+  background:transparent !important; border:0 !important;
+  box-sizing:border-box !important;
+}
+.st-key-topnav [data-testid="stHorizontalBlock"] { align-items:center !important; gap:18px !important; }
+.brand-lockup { display:flex; flex-direction:column; line-height:1; color:#fff; }
+.brand-name { font-family:'Playfair Display',serif; font-size:27px; font-weight:800; letter-spacing:-.8px; color:#fff; }
+.brand-tag { color:#d9b15d; font-size:9px; letter-spacing:3px; font-weight:800; margin-top:7px; white-space:nowrap; }
+.st-key-navtabs [data-testid="stHorizontalBlock"] { justify-content:flex-end !important; gap:10px !important; }
+.st-key-navtabs button { background:transparent !important; color:#fff !important; border:0 !important; border-radius:999px !important; min-height:42px !important; padding:0 13px !important; transition:transform .28s cubic-bezier(.2,.8,.2,1), background .28s ease, box-shadow .28s ease !important; }
+.st-key-navtabs button p { color:#fff !important; font-weight:700 !important; font-size:15px !important; }
+.st-key-navtabs button:hover { transform:translateY(-3px) scale(1.09) !important; background:rgba(255,255,255,.13) !important; box-shadow:0 8px 22px rgba(0,0,0,.18) !important; }
+.st-key-navtabs button:active { transform:scale(.96) !important; }
+.st-key-navtabs button[kind="primary"], .st-key-navtabs button[data-testid="stBaseButton-primary"] { background:rgba(255,255,255,.14) !important; }
+.st-key-topnav [data-testid="stColumn"]:last-child { display:flex; justify-content:flex-end; }
+.st-key-topnav [data-testid="stColumn"]:last-child [data-testid="stMarkdownContainer"] { display:none; }
+.st-key-topnav [data-testid="stColumn"]:last-child [data-testid="stButton"] { width:100%; }
+.st-key-topnav [data-testid="stColumn"]:last-child button { background:#dfb653 !important; border:1px solid #dfb653 !important; color:#17291d !important; min-height:48px !important; padding:0 25px !important; transition:transform .25s ease, box-shadow .25s ease !important; }
+.st-key-topnav [data-testid="stColumn"]:last-child button p { color:#17291d !important; white-space:nowrap !important; }
+.st-key-topnav [data-testid="stColumn"]:last-child button:hover { transform:scale(1.07) !important; box-shadow:0 10px 25px rgba(0,0,0,.24) !important; }
+.st-key-hero {
+  width:100vw !important; max-width:100vw !important;
+  margin-left:calc(50% - 50vw) !important; margin-right:calc(50% - 50vw) !important;
+  min-height:94vh; box-sizing:border-box;
+  padding:150px max(28px, calc((100vw - 1332px)/2)) 90px !important;
+  display:flex; flex-direction:column; justify-content:center;
+  background-image:linear-gradient(90deg,rgba(5,22,13,.91) 0%,rgba(5,22,13,.70) 48%,rgba(5,22,13,.20) 100%),url('https://images.squarespace-cdn.com/content/v1/5a6bc416a9db092faf63baf0/1643673361389-OEXZO0ASH2L0VTEA868E/0C2A1010%2Bcopy.jpg?format=2000w') !important;
+  background-position:center center !important; background-size:cover !important; background-repeat:no-repeat !important;
+  color:#fff !important;
+}
+.st-key-hero [data-testid="stHorizontalBlock"] { width:100%; max-width:1332px; margin:0 auto; }
+.st-key-hero [data-testid="stColumn"]:first-child { flex:0 0 min(680px,58%) !important; width:min(680px,58%) !important; }
+.st-key-hero [data-testid="stColumn"]:last-child { display:none !important; }
+.st-key-hero .eb { color:#dfb653 !important; font-size:12px; letter-spacing:4px; margin-bottom:26px; }
+.st-key-hero .eb:before { content:''; display:inline-block; width:32px; height:2px; background:#dfb653; vertical-align:middle; margin-right:12px; }
+.st-key-hero .h1 { font-size:clamp(58px,6vw,92px) !important; line-height:1.02 !important; letter-spacing:-2.5px; color:#fff !important; }
+.st-key-hero .lead { color:rgba(255,255,255,.88) !important; font-size:18px !important; line-height:1.9 !important; max-width:530px; margin:24px 0 30px !important; }
+.st-key-herobtns [data-testid="stHorizontalBlock"] { justify-content:flex-start !important; gap:14px !important; }
+.st-key-herobtns button { min-height:60px !important; padding:0 32px !important; transition:transform .25s ease, box-shadow .25s ease !important; }
+.st-key-herobtns button:hover { transform:translateY(-3px) scale(1.045) !important; box-shadow:0 12px 28px rgba(0,0,0,.25) !important; }
+.st-key-hero_menu button, .st-key-hero_menu button[kind="primary"], .st-key-hero_menu button[data-testid="stBaseButton-primary"] { background:rgba(255,255,255,.10) !important; border:1px solid rgba(255,255,255,.75) !important; color:#fff !important; }
+.st-key-hero_menu button p, .st-key-hero_menu button[kind="primary"] p { color:#fff !important; }
+.hero-bottom-label { position:absolute; bottom:28px; left:max(28px,calc((100vw - 1332px)/2)); color:rgba(255,255,255,.84); font-size:11px; letter-spacing:2px; text-transform:uppercase; }
+/* Smooth zoom hover for menu choices/cards */
+.st-key-home_menu1, .st-key-home_menu2, [class*="st-key-card_menu"] { transition:transform .32s cubic-bezier(.2,.8,.2,1), box-shadow .32s ease !important; transform-origin:center; }
+.st-key-home_menu1:hover, .st-key-home_menu2:hover, [class*="st-key-card_menu"]:hover { transform:translateY(-7px) scale(1.035) !important; box-shadow:0 18px 38px rgba(21,60,39,.18) !important; }
+.st-key-home_menu1 button, .st-key-home_menu2 button, [class*="st-key-card_menu"] button { transition:transform .25s ease, box-shadow .25s ease !important; }
+.st-key-home_menu1 button:hover, .st-key-home_menu2 button:hover, [class*="st-key-card_menu"] button:hover { transform:scale(1.055) !important; box-shadow:0 8px 20px rgba(21,60,39,.2) !important; }
+@media (min-width:641px) {
+ .st-key-mnav { display:none !important; }
+}
+@media (max-width:640px) {
+ .block-container { padding:0 0 100px !important; }
+ .st-key-topnav { position:absolute !important; padding:18px 22px !important; background:transparent !important; }
+ .st-key-topnav [data-testid="stHorizontalBlock"] { flex-direction:row !important; }
+ .st-key-topnav [data-testid="stColumn"]:first-child { flex:1 1 auto !important; }
+ .st-key-topnav [data-testid="stColumn"]:last-child { display:none !important; }
+ .brand-name { font-size:24px; }
+ .brand-tag { font-size:8px; letter-spacing:2.2px; }
+ .st-key-hero { min-height:92svh !important; padding:165px 24px 92px !important; background-image:linear-gradient(90deg,rgba(5,22,13,.82),rgba(5,22,13,.48)),url('https://images.squarespace-cdn.com/content/v1/5a6bc416a9db092faf63baf0/1643673361389-OEXZO0ASH2L0VTEA868E/0C2A1010%2Bcopy.jpg?format=1500w') !important; background-position:58% center !important; }
+ .st-key-hero [data-testid="stHorizontalBlock"] { display:block !important; }
+ .st-key-hero [data-testid="stColumn"]:first-child { width:100% !important; max-width:100% !important; }
+ .st-key-hero .eb { font-size:10px !important; letter-spacing:2.6px !important; margin-bottom:22px !important; }
+ .st-key-hero .h1 { font-size:clamp(48px,13vw,66px) !important; line-height:1.03 !important; letter-spacing:-1.8px !important; }
+ .st-key-hero .lead { font-size:15px !important; line-height:1.8 !important; margin:20px 0 26px !important; }
+ .st-key-herobtns [data-testid="stHorizontalBlock"] { display:flex !important; flex-direction:row !important; flex-wrap:wrap !important; gap:10px !important; }
+ .st-key-herobtns [data-testid="stColumn"] { width:auto !important; flex:1 1 auto !important; }
+ .st-key-herobtns button { width:100% !important; min-height:52px !important; padding:0 16px !important; }
+ .st-key-herobtns button p { font-size:14px !important; }
+ .hero-bottom-label { left:24px; right:24px; bottom:24px; font-size:9px; letter-spacing:1.2px; }
+ .st-key-mnav { display:flex !important; }
+ .st-key-heroimg, .heroart { display:none !important; }
+}
+
 /* Penyesuaian visual daripada kod laman rujukan Halina */
 .heroart { display:none; }
 .pickup-highlight { background:#d6aa55; color:#20271f; border-radius:22px; padding:28px; line-height:1.8; }
@@ -514,23 +598,18 @@ input, textarea { color:#20271f !important; }
 # =========================================================
 def public_nav():
     with st.container(key="topnav"):
-        c1, c2, c3 = st.columns([3.1, 4.6, 1.8], vertical_alignment="center")
+        c1, c2, c3 = st.columns([2.5, 5.0, 1.8], vertical_alignment="center")
         with c1:
             H(LOGO_HTML)
         with c2:
             with st.container(key="navtabs"):
-                items = [("home", "Utama"), ("menu", "Menu & Tempah"), ("about", "Tentang & Soalan Lazim")]
+                items = [("menu", "Menu"), ("about", "Tentang Kami"), ("about", "Lokasi")]
                 if st.session_state.admin_ok:
                     items.append(("admin", "Admin"))
-                for col, (k, label) in zip(st.columns(len(items)), items):
-                    col.button(label, key=f"nav_{k}", type="primary" if st.session_state.page == k else "secondary", on_click=go, args=(k,))
+                for idx, (col, (k, label)) in enumerate(zip(st.columns(len(items)), items)):
+                    col.button(label, key=f"nav_{k}_{idx}", type="primary" if st.session_state.page == k else "secondary", on_click=go, args=(k,))
         with c3:
-            badge = (
-                '<span class="pill">● <span class="pt-d">Tempahan Dibuka</span><span class="pt-m">Dibuka</span></span>'
-                if is_open
-                else '<span class="pill off">● <span class="pt-d">Tempahan Ditutup</span><span class="pt-m">Ditutup</span></span>'
-            )
-            H(f'<div style="text-align:right">{badge}</div>')
+            st.button("Tempah Sekarang", key="nav_book_now", type="primary", on_click=go, args=("menu",), use_container_width=True)
     with st.container(key="mnav"):
         mitems = [("home", "Utama"), ("menu", "Menu"), ("about", "Tentang")]
         if st.session_state.admin_ok:
@@ -566,22 +645,22 @@ def footer():
 # HALAMAN: UTAMA
 # =========================================================
 def page_home():
-    # Hero utama: kandungan diadaptasi daripada laman rujukan Halina.
-    space(24)
+    # Hero utama: full-screen visual seperti website rujukan Halina.
     with st.container(key="hero"):
         left, right = st.columns([1.05, 1], gap="large", vertical_alignment="center")
         with left:
-            H(f'<div class="eb">RASA TRADISI TELUK BAHANG</div><div class="h1">Nasi Lemak<br><span style="color:#d6aa55">Daun Pisang.</span></div><p class="lead">Nasi lemak ringkas, sedap dan mengenyangkan. Disediakan dengan penuh kasih untuk anda nikmati bersama keluarga.</p>')
+            H(f'<div class="eb">RASA TRADISI TELUK BAHANG</div><div class="h1">Nasi Lemak<br><span style="color:#dfb653">Daun Pisang.</span></div><p class="lead">Nasi lemak ringkas, sedap dan mengenyangkan. Disediakan dengan penuh kasih untuk anda nikmati bersama keluarga.</p>')
             with st.container(key="herobtns"):
                 b1, b2 = st.columns(2)
                 b1.button("🍃 Buat Tempahan", key="hero_order", type="primary", on_click=go, args=("menu",))
-                b2.button("Lihat Menu", key="hero_menu", type="primary", on_click=go, args=("menu",))
+                b2.button("Lihat Menu", key="hero_menu", type="secondary", on_click=go, args=("menu",))
         with right:
             H(f'<div class="heroart" aria-label="Ilustrasi nasi lemak"><svg viewBox="0 0 342 339" role="img" xmlns="http://www.w3.org/2000/svg"><circle cx="75" cy="52" r="88" fill="#58a34f" opacity=".55"/><ellipse cx="215" cy="203" rx="142" ry="74" fill="#faf7ed"/><ellipse cx="216" cy="204" rx="91" ry="43" fill="#b92720"/><ellipse cx="211" cy="149" rx="49" ry="30" fill="#f2bd4d"/></svg><span class="pchip"><b>RM{PRICE:.2f}</b> / bungkus</span></div>')
             with st.container(key="heroimg"):
                 st.image(FOOD_IMAGE, width="stretch")
+        H('<div class="hero-bottom-label">HALINA NASI LEMAK · TELUK BAHANG · PULAU PINANG</div>')
 
-    space(24)
+    space(42)
     H(f'<div class="grid3 info"><div class="card"><span class="ic">{ICON_LEAF}</span><div><div class="h3">Bungkus Daun Pisang</div><span class="mut">Sentuhan tradisi</span></div></div><div class="card"><span class="ic">{ICON_COIN}</span><div><div class="h3">Harga Mesra</div><span class="mut">Hanya RM{PRICE:.2f} sebungkus</span></div></div><div class="card"><span class="ic">{ICON_PIN}</span><div><div class="h3">Preorder Mudah</div><span class="mut">Ambil sendiri esok pagi</span></div></div></div>')
 
     space(48)
