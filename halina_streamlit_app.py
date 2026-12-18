@@ -1221,6 +1221,124 @@ details div{color:#bdc8ba!important}
   .st-key-heroimg img{max-height:500px}
 }
 
+
+/* =========================================================
+   HALINA — pixel direction: supplied hero reference
+   ========================================================= */
+.stApp{
+ background:
+  radial-gradient(ellipse at 78% 36%,rgba(30,83,55,.24),transparent 39%),
+  radial-gradient(ellipse at 42% 95%,rgba(14,53,39,.18),transparent 40%),
+  linear-gradient(115deg,#020907 0%,#06130e 54%,#030907 100%)!important;
+}
+.block-container{max-width:1420px!important;padding:0 30px 34px!important}
+.st-key-topnav{
+ background:rgba(1,9,6,.78)!important;border:0!important;border-bottom:1px solid rgba(220,177,83,.08)!important;
+ box-shadow:none!important;backdrop-filter:blur(18px)!important;padding:10px 4px!important;margin-bottom:0!important
+}
+.halina-brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand-mark{
+ width:55px;height:55px;display:flex;align-items:center;justify-content:center;
+ color:#e6bd67;font-size:43px;line-height:1;
+ text-shadow:0 0 18px rgba(229,185,95,.24)
+}
+.brand-words{display:flex;flex-direction:column;line-height:.88}
+.brand-words i{font-family:'Playfair Display',serif;font-size:37px;font-weight:700;color:#e8c778;font-style:italic;letter-spacing:-1.4px}
+.brand-words small{font-family:'DM Sans',sans-serif;font-size:17px;color:#f5f0e6;letter-spacing:-.4px;margin-top:7px}
+.st-key-navtabs [data-testid="stHorizontalBlock"]{gap:8px!important;justify-content:center!important}
+.st-key-navtabs button{min-height:42px!important;padding:0 12px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.st-key-navtabs button p{font-size:14px!important;color:#f0eee6!important;font-weight:600!important}
+.st-key-navtabs button[kind="primary"],.st-key-navtabs button[data-testid="stBaseButton-primary"]{
+ background:transparent!important;border:0!important;box-shadow:none!important;position:relative!important
+}
+.st-key-navtabs button[kind="primary"]:after,.st-key-navtabs button[data-testid="stBaseButton-primary"]:after{
+ content:"";position:absolute;bottom:3px;left:25%;width:50%;height:2px;background:#e6bd67;border-radius:3px
+}
+.st-key-navtabs button[kind="primary"] p,.st-key-navtabs button[data-testid="stBaseButton-primary"] p{color:#e6bd67!important}
+.st-key-topnav_order button,[data-testid="stButton"] button[key="topnav_order"]{
+ background:linear-gradient(135deg,#f6d98f,#e3b84f 55%,#c58b2d)!important;color:#171307!important;
+ border:1px solid #f8df9c!important;border-radius:999px!important;min-height:48px!important;
+ box-shadow:0 8px 26px rgba(213,166,65,.2),inset 0 1px 0 rgba(255,255,255,.6)!important
+}
+.st-key-topnav_order button p{color:#171307!important;font-size:13px!important;font-weight:800!important}
+.st-key-hero{
+ margin-top:0!important;padding:46px 12px 44px!important;min-height:570px!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;
+ background:
+  radial-gradient(ellipse at 78% 45%,rgba(28,82,48,.18),transparent 43%),
+  linear-gradient(100deg,rgba(1,10,7,.96) 0%,rgba(3,17,11,.88) 50%,rgba(2,10,7,.38) 100%)!important
+}
+.st-key-hero [data-testid="stHorizontalBlock"]{gap:18px!important}
+.st-key-hero [data-testid="stColumn"]:first-child{flex:0 0 48%!important;width:48%!important}
+.st-key-hero [data-testid="stColumn"]:last-child{flex:1 1 52%!important;width:52%!important}
+.st-key-hero .eb{font-size:14px!important;letter-spacing:3.3px!important;color:#e5b95f!important;margin-bottom:22px!important}
+.st-key-hero .h1{font-size:clamp(3.4rem,6.4vw,5.8rem)!important;line-height:1.02!important;letter-spacing:-2px!important;max-width:620px!important}
+.st-key-hero .h1 span{color:#e5b95f!important}
+.st-key-hero .lead{font-size:17px!important;line-height:1.45!important;color:#e4e5dc!important;max-width:490px!important;margin:20px 0 26px!important}
+.st-key-heroimg{position:relative!important;margin-right:-24px!important}
+.st-key-heroimg:before{display:none!important}
+.st-key-heroimg img{
+ width:100%!important;height:505px!important;max-height:unset!important;aspect-ratio:1/1!important;
+ object-fit:cover!important;border:0!important;border-radius:0!important;
+ filter:saturate(1.08) contrast(1.04)!important;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 100%);
+ mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 100%);
+ box-shadow:none!important
+}
+.st-key-hero .heroart{display:none!important}
+.st-key-hero:after{display:none!important}
+.st-key-herobtns [data-testid="stHorizontalBlock"]{gap:16px!important}
+.st-key-herobtns button{min-height:55px!important;padding:0 22px!important}
+.st-key-herobtns button p{font-size:14px!important;font-weight:800!important;white-space:nowrap!important}
+.st-key-herobtns button[kind="primary"],.st-key-herobtns button[data-testid="stBaseButton-primary"]{
+ background:linear-gradient(135deg,#f5d98d,#e2b44c 58%,#c88e31)!important;border:1px solid #f8df9c!important;
+ color:#171307!important;box-shadow:0 8px 25px rgba(216,170,67,.2),inset 0 1px 0 rgba(255,255,255,.55)!important
+}
+.st-key-herobtns button[kind="primary"] p,.st-key-herobtns button[data-testid="stBaseButton-primary"] p{color:#171307!important}
+.st-key-herobtns button[kind="secondary"]{background:rgba(4,12,8,.35)!important;border:1px solid rgba(220,177,83,.65)!important;box-shadow:none!important}
+.st-key-herobtns button[kind="secondary"] p{color:#f4efe4!important}
+.hero-trust{display:flex;align-items:center;gap:30px;margin-top:48px;color:#f1eee4}
+.hero-trust>div{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.2}
+.hero-trust b{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid #c99d48;border-radius:50%;color:#e5bd67;font-size:23px;font-weight:500}
+.st-key-mnav{background:rgba(2,10,7,.97)!important;border-top:1px solid rgba(220,177,83,.2)!important}
+@media(max-width:800px){
+ .block-container{padding:0 16px 110px!important}
+ .st-key-topnav{padding:10px 2px!important}
+ .st-key-topnav [data-testid="stHorizontalBlock"]{align-items:center!important;gap:6px!important}
+ .st-key-topnav [data-testid="stColumn"]:nth-child(1){flex:1.2!important;width:auto!important}
+ .st-key-topnav [data-testid="stColumn"]:nth-child(2){display:none!important}
+ .st-key-topnav [data-testid="stColumn"]:nth-child(3){flex:1!important;width:auto!important}
+ .brand-mark{width:34px;height:38px;font-size:29px}
+ .brand-words i{font-size:25px}
+ .brand-words small{font-size:11px;margin-top:5px}
+ .st-key-topnav_order button{min-height:41px!important;padding:0 12px!important}
+ .st-key-topnav_order button p{font-size:11px!important}
+ .st-key-hero{padding:18px 0 26px!important;min-height:unset!important}
+ .st-key-hero [data-testid="stHorizontalBlock"]{flex-direction:column-reverse!important;gap:16px!important}
+ .st-key-hero [data-testid="stColumn"]{width:100%!important;flex:1 1 100%!important}
+ .st-key-heroimg{margin:0 -16px!important}
+ .st-key-heroimg img{
+  height:300px!important;aspect-ratio:1.15!important;object-fit:cover!important;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 78%,transparent 100%)!important;
+  mask-image:linear-gradient(180deg,#000 0%,#000 78%,transparent 100%)!important
+ }
+ .st-key-hero .eb{font-size:10px!important;letter-spacing:2.2px!important;margin:2px 0 14px!important}
+ .st-key-hero .h1{font-size:clamp(2.8rem,13vw,4rem)!important;line-height:.98!important;letter-spacing:-1.5px!important}
+ .st-key-hero .lead{font-size:14px!important;line-height:1.55!important;margin:14px 0 19px!important}
+ .st-key-herobtns [data-testid="stHorizontalBlock"]{flex-direction:row!important;gap:9px!important}
+ .st-key-herobtns [data-testid="stColumn"]{width:50%!important;flex:1 1 50%!important}
+ .st-key-herobtns button{width:100%!important;min-height:49px!important;padding:0 8px!important}
+ .st-key-herobtns button p{font-size:11px!important}
+ .hero-trust{gap:13px;margin-top:26px;justify-content:space-between}
+ .hero-trust>div{gap:6px;font-size:10px}
+ .hero-trust b{width:32px;height:32px;font-size:17px}
+}
+@media(min-width:801px) and (max-width:1100px){
+ .st-key-hero .h1{font-size:4rem!important}
+ .st-key-heroimg img{height:430px!important}
+ .hero-trust{gap:18px}
+}
+
 </style>
 """.replace("__PRICE__", f"{PRICE:.2f}"),
     unsafe_allow_html=True,
@@ -1232,23 +1350,19 @@ details div{color:#bdc8ba!important}
 # =========================================================
 def public_nav():
     with st.container(key="topnav"):
-        c1, c2, c3 = st.columns([3.1, 4.6, 1.8], vertical_alignment="center")
+        c1, c2, c3 = st.columns([2.8, 4.2, 1.8], vertical_alignment="center")
         with c1:
-            H(LOGO_HTML)
+            H('<div class="halina-brand"><span class="brand-mark">✿</span><span class="brand-words"><i>Halina</i><small>Nasi Lemak</small></span></div>')
         with c2:
             with st.container(key="navtabs"):
-                items = [("home", "Utama"), ("menu", "Menu & Tempah"), ("about", "Tentang & Soalan Lazim")]
+                items = [("home", "Utama"), ("menu", "Menu"), ("about", "Tentang Kami"), ("about", "Lokasi")]
                 if st.session_state.admin_ok:
                     items.append(("admin", "Admin"))
-                for col, (k, label) in zip(st.columns(len(items)), items):
-                    col.button(label, key=f"nav_{k}", type="primary" if st.session_state.page == k else "secondary", on_click=go, args=(k,))
+                nav_cols = st.columns(len(items))
+                for idx, (col, (k, label)) in enumerate(zip(nav_cols, items)):
+                    col.button(label, key=f"nav_{k}_{idx}", type="primary" if st.session_state.page == k and idx < 3 else "secondary", on_click=go, args=(k,))
         with c3:
-            badge = (
-                '<span class="pill">● <span class="pt-d">Tempahan Dibuka</span><span class="pt-m">Dibuka</span></span>'
-                if is_open
-                else '<span class="pill off">● <span class="pt-d">Tempahan Ditutup</span><span class="pt-m">Ditutup</span></span>'
-            )
-            H(f'<div style="text-align:right">{badge}</div>')
+            st.button("🛒  Tempah Sekarang", key="topnav_order", type="primary", on_click=go, args=("menu",), use_container_width=True)
     with st.container(key="mnav"):
         mitems = [("home", "Utama"), ("menu", "Menu"), ("about", "Tentang")]
         if st.session_state.admin_ok:
@@ -1289,11 +1403,12 @@ def page_home():
     with st.container(key="hero"):
         left, right = st.columns([1.05, 1], gap="large", vertical_alignment="center")
         with left:
-            H(f'<div class="eb">RASA TRADISI TELUK BAHANG</div><div class="h1">Nasi Lemak<br><span style="color:#d6aa55">Daun Pisang.</span></div><p class="lead">Nasi lemak ringkas, sedap dan mengenyangkan. Disediakan dengan penuh kasih untuk anda nikmati bersama keluarga.</p>')
+            H(f'<div class="eb">RASA TRADISI · KUALITI PREMIUM</div><div class="h1">Nasi Lemak<br><span style="color:#e5b95f">Daun Pisang.</span></div><p class="lead">Nasi lemak ringkas, sedap dan mengenyangkan. Disediakan dengan penuh kasih untuk anda nikmati bersama keluarga.</p>')
             with st.container(key="herobtns"):
                 b1, b2 = st.columns(2)
-                b1.button("🍃 Buat Tempahan", key="hero_order", type="primary", on_click=go, args=("menu",))
-                b2.button("Lihat Menu", key="hero_menu", type="primary", on_click=go, args=("menu",))
+                b1.button("🛒  Buat Tempahan", key="hero_order", type="primary", on_click=go, args=("menu",))
+                b2.button("♜  Lihat Menu", key="hero_menu", type="secondary", on_click=go, args=("menu",))
+            H('<div class="hero-trust"><div><b>✧</b><span>Resipi<br>Tradisi</span></div><div><b>❀</b><span>Bahan<br>Segar</span></div><div><b>✥</b><span>100% Halal</span></div></div>')
         with right:
             H(f'<div class="heroart" aria-label="Ilustrasi nasi lemak"><svg viewBox="0 0 342 339" role="img" xmlns="http://www.w3.org/2000/svg"><circle cx="75" cy="52" r="88" fill="#58a34f" opacity=".55"/><ellipse cx="215" cy="203" rx="142" ry="74" fill="#faf7ed"/><ellipse cx="216" cy="204" rx="91" ry="43" fill="#b92720"/><ellipse cx="211" cy="149" rx="49" ry="30" fill="#f2bd4d"/></svg><span class="pchip"><b>RM{PRICE:.2f}</b> / bungkus</span></div>')
             with st.container(key="heroimg"):
