@@ -536,7 +536,6 @@ input, textarea { color:#20271f !important; }
 .st-key-hero .h1 { text-shadow:0 3px 24px rgba(0,0,0,.32); }
 .st-key-hero .eb, .st-key-hero .lead { text-shadow:0 2px 12px rgba(0,0,0,.72); }
 .st-key-hero .lead { max-width:560px; }
-}
 .st-key-hero [data-testid="stHorizontalBlock"] { width:100%; max-width:1332px; margin:0 auto; }
 .st-key-hero [data-testid="stColumn"]:first-child { flex:0 0 min(680px,58%) !important; width:min(680px,58%) !important; }
 .st-key-hero [data-testid="stColumn"]:last-child { display:none !important; }
@@ -689,6 +688,112 @@ input, textarea { color:#20271f !important; }
   .st-key-topnav [data-testid="stColumn"]:has(.st-key-navtabs) { display:block !important; }
 }
 
+
+/* =========================================================
+   FINAL OVERRIDES — header + hero sejajar dengan laman rujukan
+   Elakkan peraturan responsif lama bercanggah antara satu sama lain.
+   ========================================================= */
+.st-key-topnav {
+  position:absolute !important; top:0 !important; left:0 !important; right:0 !important;
+  z-index:1000 !important; width:100vw !important; max-width:100vw !important;
+  box-sizing:border-box !important; margin:0 !important;
+  padding:18px max(24px, calc((100vw - 1332px)/2)) !important;
+  background:linear-gradient(180deg,rgba(2,16,9,.62),rgba(2,16,9,0)) !important;
+  border:0 !important; overflow:visible !important;
+}
+.st-key-topnav [data-testid="stHorizontalBlock"] {
+  display:flex !important; flex-wrap:nowrap !important; align-items:center !important;
+  gap:clamp(8px,1.4vw,22px) !important; overflow:visible !important;
+}
+.st-key-topnav [data-testid="stColumn"] { min-width:0 !important; overflow:visible !important; }
+.st-key-topnav [data-testid="stColumn"]:first-child { flex:0 0 25% !important; }
+.st-key-topnav [data-testid="stColumn"]:has(.st-key-navtabs) { display:block !important; flex:1 1 auto !important; min-width:0 !important; }
+.st-key-topnav [data-testid="stColumn"]:last-child { display:flex !important; flex:0 0 auto !important; }
+.st-key-navtabs { display:block !important; visibility:visible !important; opacity:1 !important; width:100% !important; }
+.st-key-navtabs [data-testid="stHorizontalBlock"] {
+  display:flex !important; flex-wrap:nowrap !important; justify-content:flex-end !important;
+  align-items:center !important; gap:clamp(2px,.7vw,12px) !important; overflow:visible !important;
+}
+.st-key-navtabs [data-testid="stColumn"] { flex:0 0 auto !important; width:auto !important; min-width:max-content !important; }
+.st-key-navtabs button { white-space:nowrap !important; transition:transform .25s ease,background .25s ease,box-shadow .25s ease !important; }
+.st-key-navtabs button:hover { transform:translateY(-2px) scale(1.06) !important; }
+.st-key-hero {
+  position:relative !important; isolation:isolate !important; z-index:0 !important;
+  width:100vw !important; max-width:100vw !important;
+  margin-left:calc(50% - 50vw) !important; margin-right:calc(50% - 50vw) !important;
+  min-height:100svh !important; box-sizing:border-box !important;
+  padding:190px max(24px,calc((100vw - 1332px)/2)) 110px !important;
+  display:flex !important; justify-content:center !important; overflow:hidden !important;
+  background:#071b10 !important;
+}
+.st-key-hero::before {
+  content:"" !important; position:absolute !important; inset:0 !important; z-index:-1 !important;
+  background-image:linear-gradient(90deg,rgba(3,18,10,.78) 0%,rgba(3,18,10,.55) 48%,rgba(3,18,10,.20) 100%),url('https://images.squarespace-cdn.com/content/v1/5a6bc416a9db092faf63baf0/1643673361389-OEXZO0ASH2L0VTEA868E/0C2A1010%2Bcopy.jpg?format=2000w') !important;
+  background-position:center center !important; background-size:cover !important; background-repeat:no-repeat !important;
+}
+.st-key-hero > div { position:relative; z-index:1; }
+.st-key-hero [data-testid="stHorizontalBlock"] { width:100% !important; max-width:1332px !important; margin:0 auto !important; }
+.st-key-hero [data-testid="stColumn"]:first-child { flex:0 0 min(680px,58%) !important; width:min(680px,58%) !important; }
+.st-key-hero [data-testid="stColumn"]:last-child { display:none !important; }
+.st-key-hero .eb { color:#dfb653 !important; }
+.st-key-hero .h1 { color:#fff !important; line-height:1.06 !important; text-shadow:0 3px 24px rgba(0,0,0,.42) !important; }
+.st-key-hero .lead { color:#fff !important; text-shadow:0 2px 12px rgba(0,0,0,.9) !important; }
+.hero-bottom-label { z-index:2 !important; }
+@media (max-width:640px) {
+  .block-container { padding:0 0 100px !important; }
+  .st-key-topnav {
+    position:absolute !important; top:0 !important; left:0 !important; right:0 !important;
+    padding:12px 16px 8px !important; min-height:0 !important;
+    background:linear-gradient(180deg,rgba(2,16,9,.78),rgba(2,16,9,.22)) !important;
+  }
+  .st-key-topnav > div > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] {
+    display:flex !important; flex-wrap:wrap !important; align-items:center !important;
+    gap:3px 8px !important; overflow:visible !important;
+  }
+  .st-key-topnav [data-testid="stColumn"]:first-child {
+    display:block !important; order:1 !important; flex:1 1 calc(58% - 8px) !important; width:auto !important;
+  }
+  .st-key-topnav [data-testid="stColumn"]:has(.st-key-navtabs) {
+    display:block !important; order:3 !important; flex:1 1 100% !important; width:100% !important;
+  }
+  .st-key-topnav [data-testid="stColumn"]:last-child {
+    display:flex !important; order:2 !important; flex:0 0 auto !important; width:auto !important; margin-left:auto !important;
+  }
+  .brand-name { font-size:23px !important; }
+  .brand-tag { font-size:7px !important; letter-spacing:2px !important; }
+  .st-key-navtabs { margin-top:2px !important; }
+  .st-key-navtabs [data-testid="stHorizontalBlock"] {
+    display:flex !important; flex-wrap:nowrap !important; overflow-x:auto !important;
+    overflow-y:visible !important; justify-content:space-between !important;
+    gap:2px !important; padding:2px 0 5px !important; scrollbar-width:none !important;
+  }
+  .st-key-navtabs [data-testid="stHorizontalBlock"]::-webkit-scrollbar { display:none !important; }
+  .st-key-navtabs [data-testid="stColumn"] { display:block !important; flex:0 0 auto !important; min-width:max-content !important; }
+  .st-key-navtabs button { min-height:36px !important; padding:0 8px !important; }
+  .st-key-navtabs button p { font-size:12px !important; white-space:nowrap !important; }
+  .st-key-topnav [data-testid="stColumn"]:last-child button { min-height:40px !important; padding:0 12px !important; }
+  .st-key-topnav [data-testid="stColumn"]:last-child button p { font-size:11px !important; white-space:nowrap !important; }
+  .st-key-hero {
+    min-height:100svh !important; padding:190px 24px 105px !important;
+    display:block !important; overflow:hidden !important;
+  }
+  .st-key-hero::before {
+    background-image:linear-gradient(90deg,rgba(3,18,10,.80),rgba(3,18,10,.58)),url('https://images.squarespace-cdn.com/content/v1/5a6bc416a9db092faf63baf0/1643673361389-OEXZO0ASH2L0VTEA868E/0C2A1010%2Bcopy.jpg?format=1500w') !important;
+    background-position:58% center !important;
+  }
+  .st-key-hero [data-testid="stHorizontalBlock"] { display:block !important; width:100% !important; }
+  .st-key-hero [data-testid="stColumn"]:first-child { display:block !important; width:100% !important; max-width:100% !important; }
+  .st-key-hero [data-testid="stColumn"]:last-child { display:none !important; }
+  .st-key-hero .eb { font-size:10px !important; letter-spacing:2.2px !important; margin:0 0 18px !important; }
+  .st-key-hero .h1 { font-size:clamp(44px,12vw,62px) !important; line-height:1.10 !important; letter-spacing:-1.5px !important; margin:0 0 10px !important; overflow:visible !important; }
+  .st-key-hero .lead { font-size:15px !important; line-height:1.75 !important; margin:16px 0 24px !important; max-width:100% !important; }
+  .st-key-herobtns [data-testid="stHorizontalBlock"] { display:flex !important; flex-direction:row !important; flex-wrap:wrap !important; gap:9px !important; }
+  .st-key-herobtns [data-testid="stColumn"] { display:block !important; flex:1 1 calc(50% - 9px) !important; width:auto !important; }
+  .st-key-herobtns button { width:100% !important; min-height:50px !important; padding:0 10px !important; }
+  .st-key-herobtns button p { font-size:13px !important; white-space:nowrap !important; }
+  .hero-bottom-label { left:24px !important; right:24px !important; bottom:20px !important; font-size:8px !important; letter-spacing:1px !important; }
+}
+
 </style>
 """.replace("__PRICE__", f"{PRICE:.2f}"),
     unsafe_allow_html=True,
@@ -705,7 +810,7 @@ def public_nav():
             H(LOGO_HTML)
         with c2:
             with st.container(key="navtabs"):
-                items = [("menu", "Menu"), ("about", "Tentang Kami"), ("about", "Lokasi")]
+                items = [("menu", "Menu"), ("about", "Tentang Kami"), ("location", "Lokasi")]
                 if st.session_state.admin_ok:
                     items.append(("admin", "Admin"))
                 for idx, (col, (k, label)) in enumerate(zip(st.columns(len(items)), items)):
@@ -926,6 +1031,18 @@ def page_about():
 
 
 # =========================================================
+# HALAMAN: LOKASI
+# =========================================================
+def page_location():
+    space(48)
+    H(f'''<div class="eb">LOKASI KAMI</div><div class="h2">Singgah untuk ambil pesanan anda.</div><p class="mut" style="margin:12px 0 24px">Halina Nasi Lemak Daun Pisang · Berhampiran Pasar Teluk Bahang, Jalan Hassan Abbas, 11050 Teluk Bahang, Pulau Pinang, Malaysia.</p><div class="panel"><b>Waktu pengambilan</b><br>{PICKUP_TIME}<br><br><b>Kaedah</b><br>Self Pickup. Alamat penuh diberikan melalui WhatsApp selepas tempahan disahkan.</div>''')
+    space(20)
+    st.link_button("Buka lokasi dalam Google Maps →", MAPS_URL, type="primary", width="stretch")
+    space(24)
+    st.link_button("Hubungi melalui WhatsApp", f"https://wa.me/{WHATSAPP_NUMBER}", width="stretch")
+
+
+# =========================================================
 # HALAMAN: LOG MASUK ADMIN (buka dengan ?admin=1)
 # =========================================================
 def page_login():
@@ -1072,5 +1189,5 @@ elif page == "admin":
     page_admin()
 else:
     public_nav()
-    {"home": page_home, "menu": page_menu, "about": page_about}.get(page, page_home)()
+    {"home": page_home, "menu": page_menu, "about": page_about, "location": page_location}.get(page, page_home)()
     footer()
