@@ -520,12 +520,22 @@ input, textarea { color:#20271f !important; }
 .st-key-hero {
   width:100vw !important; max-width:100vw !important;
   margin-left:calc(50% - 50vw) !important; margin-right:calc(50% - 50vw) !important;
+  position:relative !important; isolation:isolate; overflow:visible !important;
   min-height:94vh; box-sizing:border-box;
-  padding:150px max(28px, calc((100vw - 1332px)/2)) 90px !important;
+  padding:170px max(28px, calc((100vw - 1332px)/2)) 110px !important;
   display:flex; flex-direction:column; justify-content:center;
-  background-image:linear-gradient(90deg,rgba(5,22,13,.91) 0%,rgba(5,22,13,.70) 48%,rgba(5,22,13,.20) 100%),url('https://images.squarespace-cdn.com/content/v1/5a6bc416a9db092faf63baf0/1643673361389-OEXZO0ASH2L0VTEA868E/0C2A1010%2Bcopy.jpg?format=2000w') !important;
-  background-position:center center !important; background-size:cover !important; background-repeat:no-repeat !important;
+  background:#071b10 !important;
   color:#fff !important;
+}
+.st-key-hero::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background-image:linear-gradient(90deg,rgba(3,18,10,.88) 0%,rgba(3,18,10,.76) 48%,rgba(3,18,10,.43) 100%),url('https://images.squarespace-cdn.com/content/v1/5a6bc416a9db092faf63baf0/1643673361389-OEXZO0ASH2L0VTEA868E/0C2A1010%2Bcopy.jpg?format=2000w');
+  background-position:center center; background-size:cover; background-repeat:no-repeat;
+}
+.st-key-hero > div { position:relative; z-index:1; }
+.st-key-hero .h1 { text-shadow:0 3px 24px rgba(0,0,0,.32); }
+.st-key-hero .eb, .st-key-hero .lead { text-shadow:0 2px 12px rgba(0,0,0,.72); }
+.st-key-hero .lead { max-width:560px; }
 }
 .st-key-hero [data-testid="stHorizontalBlock"] { width:100%; max-width:1332px; margin:0 auto; }
 .st-key-hero [data-testid="stColumn"]:first-child { flex:0 0 min(680px,58%) !important; width:min(680px,58%) !important; }
@@ -556,12 +566,15 @@ input, textarea { color:#20271f !important; }
  .st-key-topnav [data-testid="stColumn"]:last-child { display:none !important; }
  .brand-name { font-size:24px; }
  .brand-tag { font-size:8px; letter-spacing:2.2px; }
- .st-key-hero { min-height:92svh !important; padding:165px 24px 92px !important; background-image:linear-gradient(90deg,rgba(5,22,13,.82),rgba(5,22,13,.48)),url('https://images.squarespace-cdn.com/content/v1/5a6bc416a9db092faf63baf0/1643673361389-OEXZO0ASH2L0VTEA868E/0C2A1010%2Bcopy.jpg?format=1500w') !important; background-position:58% center !important; }
+ .st-key-hero { min-height:92svh !important; padding:190px 24px 105px !important; background:#071b10 !important; }
+ .st-key-hero::before { background-image:linear-gradient(90deg,rgba(3,18,10,.88),rgba(3,18,10,.70)),url('https://images.squarespace-cdn.com/content/v1/5a6bc416a9db092faf63baf0/1643673361389-OEXZO0ASH2L0VTEA868E/0C2A1010%2Bcopy.jpg?format=1500w') !important; background-position:58% center !important; }
  .st-key-hero [data-testid="stHorizontalBlock"] { display:block !important; }
  .st-key-hero [data-testid="stColumn"]:first-child { width:100% !important; max-width:100% !important; }
  .st-key-hero .eb { font-size:10px !important; letter-spacing:2.6px !important; margin-bottom:22px !important; }
  .st-key-hero .h1 { font-size:clamp(48px,13vw,66px) !important; line-height:1.03 !important; letter-spacing:-1.8px !important; }
- .st-key-hero .lead { font-size:15px !important; line-height:1.8 !important; margin:20px 0 26px !important; }
+ .st-key-hero .lead { font-size:15px !important; line-height:1.85 !important; margin:20px 0 26px !important; max-width:100% !important; }
+ .st-key-hero .h1 { line-height:1.12 !important; margin-bottom:8px !important; }
+ .st-key-hero .eb { line-height:1.6 !important; }
  .st-key-herobtns [data-testid="stHorizontalBlock"] { display:flex !important; flex-direction:row !important; flex-wrap:wrap !important; gap:10px !important; }
  .st-key-herobtns [data-testid="stColumn"] { width:auto !important; flex:1 1 auto !important; }
  .st-key-herobtns button { width:100% !important; min-height:52px !important; padding:0 16px !important; }
