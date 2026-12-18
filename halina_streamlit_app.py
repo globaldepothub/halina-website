@@ -629,6 +629,66 @@ input, textarea { color:#20271f !important; }
   .st-key-hero .h1 { overflow:visible !important; padding-bottom:3px; }
 }
 
+
+/* FIX NAV: pastikan semua pautan header kelihatan pada desktop dan telefon */
+.st-key-topnav { display:block !important; }
+.st-key-topnav > div > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] {
+  display:flex !important; flex-wrap:nowrap !important; align-items:center !important;
+}
+.st-key-topnav [data-testid="stColumn"] { min-width:0 !important; }
+.st-key-navtabs { display:block !important; visibility:visible !important; opacity:1 !important; width:100% !important; }
+.st-key-navtabs [data-testid="stHorizontalBlock"] {
+  display:flex !important; flex-wrap:nowrap !important; overflow:visible !important;
+  justify-content:flex-end !important; align-items:center !important; gap:clamp(2px, .8vw, 12px) !important;
+}
+.st-key-navtabs [data-testid="stColumn"] { flex:0 1 auto !important; width:auto !important; min-width:max-content !important; }
+.st-key-navtabs [data-testid="stButton"], .st-key-navtabs [data-testid="stButton"] button { width:auto !important; }
+.st-key-navtabs [data-testid="stButton"] button { padding-left:clamp(7px,1vw,14px) !important; padding-right:clamp(7px,1vw,14px) !important; }
+@media (max-width:640px) {
+  .st-key-topnav {
+    position:absolute !important; top:0 !important; left:0 !important; right:0 !important;
+    display:block !important; padding:12px 16px 10px !important;
+    background:linear-gradient(180deg,rgba(3,18,10,.72),rgba(3,18,10,.18)) !important;
+    min-height:0 !important;
+  }
+  .st-key-topnav > div > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] {
+    display:flex !important; flex-wrap:wrap !important; gap:5px 8px !important;
+    align-items:center !important;
+  }
+  .st-key-topnav [data-testid="stColumn"]:first-child {
+    order:1 !important; flex:1 1 calc(55% - 8px) !important; width:auto !important;
+  }
+  .st-key-topnav [data-testid="stColumn"]:has(.st-key-navtabs) {
+    display:block !important; visibility:visible !important; order:3 !important;
+    flex:1 1 100% !important; width:100% !important; max-width:100% !important;
+  }
+  .st-key-topnav [data-testid="stColumn"]:last-child {
+    display:flex !important; order:2 !important; flex:0 0 auto !important;
+    width:auto !important; margin-left:auto !important;
+  }
+  .st-key-navtabs { width:100% !important; margin-top:2px !important; }
+  .st-key-navtabs [data-testid="stHorizontalBlock"] {
+    display:flex !important; flex-wrap:nowrap !important; overflow-x:auto !important;
+    overflow-y:visible !important; justify-content:space-between !important;
+    gap:4px !important; padding:2px 0 5px !important;
+    scrollbar-width:none !important;
+  }
+  .st-key-navtabs [data-testid="stHorizontalBlock"]::-webkit-scrollbar { display:none !important; }
+  .st-key-navtabs [data-testid="stColumn"] { flex:0 0 auto !important; min-width:max-content !important; }
+  .st-key-navtabs button { min-height:38px !important; padding:0 10px !important; }
+  .st-key-navtabs button p { font-size:13px !important; white-space:nowrap !important; }
+  .st-key-topnav [data-testid="stColumn"]:last-child button {
+    min-height:40px !important; padding:0 13px !important; border-radius:999px !important;
+  }
+  .st-key-topnav [data-testid="stColumn"]:last-child button p {
+    font-size:12px !important; white-space:nowrap !important;
+  }
+  .st-key-hero { padding-top:210px !important; }
+}
+@media (min-width:641px) {
+  .st-key-topnav [data-testid="stColumn"]:has(.st-key-navtabs) { display:block !important; }
+}
+
 </style>
 """.replace("__PRICE__", f"{PRICE:.2f}"),
     unsafe_allow_html=True,
