@@ -1395,6 +1395,34 @@ details div{color:#bdc8ba!important}
   .st-key-topnav_order button { padding:0 10px!important; }
   .st-key-topnav_order button p { font-size:11px!important; white-space:normal!important; line-height:1.2!important; }
 }
+
+/* FINAL OVERRIDE — kemas untuk telefon tanpa mengubah desktop */
+@media (max-width:800px){
+  .block-container{padding-left:18px!important;padding-right:18px!important;padding-bottom:120px!important;overflow-x:hidden!important}
+  .st-key-hero{padding:18px 0 24px!important;min-height:0!important}
+  .st-key-hero [data-testid="stHorizontalBlock"]{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:20px!important}
+  .st-key-hero [data-testid="stColumn"]{width:100%!important;min-width:0!important;max-width:100%!important;flex:0 0 100%!important}
+  .st-key-hero .h1{font-size:clamp(36px,10vw,46px)!important;line-height:1.04!important;letter-spacing:-1.1px!important;overflow-wrap:normal!important}
+  .st-key-hero .lead{font-size:14px!important;line-height:1.65!important;margin:12px 0 18px!important;max-width:100%!important}
+  .st-key-herobtns{width:100%!important}
+  .st-key-herobtns [data-testid="stHorizontalBlock"]{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:9px!important}
+  .st-key-herobtns [data-testid="stColumn"]{width:50%!important;min-width:0!important;flex:1 1 50%!important}
+  .st-key-herobtns [data-testid="stButton"],.st-key-herobtns button{width:100%!important;min-width:0!important}
+  .st-key-herobtns button{min-height:48px!important;height:48px!important;padding:0 5px!important;border-radius:14px!important;white-space:nowrap!important;box-shadow:0 5px 16px rgba(0,0,0,.22)!important}
+  .st-key-herobtns button p{font-size:clamp(10px,2.8vw,12px)!important;line-height:1!important;white-space:nowrap!important;overflow:visible!important;word-break:normal!important;margin:0!important}
+  .st-key-herobtns button[kind="primary"],.st-key-herobtns button[data-testid="stBaseButton-primary"]{background:linear-gradient(135deg,#f4d58b,#c99b42)!important;border:1px solid #f4d58b!important}
+  .st-key-herobtns button[kind="primary"] p,.st-key-herobtns button[data-testid="stBaseButton-primary"] p{color:#171307!important;font-weight:800!important}
+  .st-key-herobtns button[kind="secondary"]{background:rgba(7,22,15,.9)!important;border:1px solid #d6ad5a!important}
+  .st-key-herobtns button[kind="secondary"] p{color:#f7edda!important;font-weight:750!important}
+  .hero-trust{display:flex!important;gap:8px!important;justify-content:space-between!important;flex-wrap:nowrap!important;margin-top:20px!important}
+  .hero-trust>div{gap:5px!important;font-size:9px!important;white-space:nowrap!important}
+  .hero-trust b{width:29px!important;height:29px!important;font-size:15px!important;flex:0 0 29px!important}
+  .st-key-heroimg{display:block!important;width:100%!important;margin:0!important;overflow:hidden!important;border-radius:20px!important}
+  .st-key-heroimg [data-testid="stImage"],.st-key-heroimg [data-testid="stImageContainer"]{display:block!important;width:100%!important}
+  .st-key-heroimg img{display:block!important;width:100%!important;height:250px!important;max-height:250px!important;object-fit:cover!important;object-position:center 48%!important;border-radius:20px!important}
+  .st-key-topnav_order button p{font-size:10px!important;white-space:nowrap!important}
+  [data-testid="stBottom"]{z-index:20!important}
+}
 </style>
 """.replace("__PRICE__", f"{PRICE:.2f}"),
     unsafe_allow_html=True,
