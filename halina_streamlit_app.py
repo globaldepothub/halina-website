@@ -794,6 +794,112 @@ input, textarea { color:#20271f !important; }
   .hero-bottom-label { left:24px !important; right:24px !important; bottom:20px !important; font-size:8px !important; letter-spacing:1px !important; }
 }
 
+
+
+/* FINAL MOBILE OVERRIDES: susun atur telefon stabil, tiada teks bertindih */
+@media (max-width: 640px) {
+  html, body, .stApp { overflow-x:hidden !important; }
+  .block-container { width:100% !important; max-width:100% !important; padding:0 0 112px !important; }
+  [data-testid="stMainBlockContainer"] { padding-left:0 !important; padding-right:0 !important; }
+  .st-key-topnav {
+    position:absolute !important; top:0 !important; left:0 !important; right:0 !important;
+    width:100% !important; min-height:72px !important; padding:16px 20px !important;
+    background:transparent !important; z-index:1000 !important;
+  }
+  .st-key-topnav [data-testid="stHorizontalBlock"] { display:flex !important; flex-direction:row !important; align-items:center !important; }
+  .st-key-topnav [data-testid="stColumn"] { min-width:0 !important; }
+  .st-key-topnav [data-testid="stColumn"]:nth-child(2),
+  .st-key-topnav [data-testid="stColumn"]:last-child { display:none !important; }
+  .brand-lockup { align-items:flex-start; }
+  .brand-name { font-size:25px !important; line-height:1.05 !important; }
+  .brand-tag { font-size:8px !important; letter-spacing:1.8px !important; white-space:normal !important; }
+
+  /* Hero: satu kolum, ruang header jelas, teks mengalir normal */
+  .st-key-hero {
+    display:block !important; width:100% !important; max-width:100% !important;
+    min-height: min(780px, 100svh) !important; height:auto !important;
+    margin:0 !important; padding:150px 24px 88px !important;
+    box-sizing:border-box !important; overflow:hidden !important;
+  }
+  .st-key-hero::before { inset:0 !important; background-position:60% center !important; }
+  .st-key-hero [data-testid="stHorizontalBlock"] {
+    display:flex !important; flex-direction:column !important; flex-wrap:nowrap !important;
+    width:100% !important; max-width:100% !important; margin:0 !important; gap:0 !important;
+  }
+  .st-key-hero [data-testid="stColumn"],
+  .st-key-hero [data-testid="column"] {
+    display:block !important; flex:0 0 100% !important; width:100% !important;
+    max-width:100% !important; min-width:0 !important;
+  }
+  .st-key-hero [data-testid="stColumn"]:last-child { display:none !important; }
+  .st-key-hero .eb { display:block !important; font-size:10px !important; letter-spacing:2px !important; line-height:1.6 !important; margin:0 0 18px !important; }
+  .st-key-hero .eb:before { width:20px !important; margin-right:8px !important; }
+  .st-key-hero .h1 {
+    display:block !important; font-size:clamp(43px, 12vw, 58px) !important;
+    line-height:1.08 !important; letter-spacing:-1.2px !important;
+    margin:0 0 18px !important; padding:0 !important; overflow:visible !important;
+    white-space:normal !important; overflow-wrap:normal !important;
+  }
+  .st-key-hero .lead {
+    display:block !important; max-width:100% !important; font-size:15px !important;
+    line-height:1.65 !important; margin:0 0 24px !important;
+    white-space:normal !important; overflow-wrap:break-word !important;
+  }
+  .st-key-herobtns { width:100% !important; }
+  .st-key-herobtns [data-testid="stHorizontalBlock"] { display:flex !important; flex-direction:column !important; gap:12px !important; }
+  .st-key-herobtns [data-testid="stColumn"] { width:100% !important; flex:0 0 100% !important; }
+  .st-key-herobtns [data-testid="stButton"], .st-key-herobtns button { width:100% !important; }
+  .st-key-herobtns button { min-height:54px !important; padding:0 16px !important; }
+  .st-key-herobtns button p { font-size:15px !important; line-height:1.3 !important; white-space:normal !important; }
+  .hero-bottom-label { position:static !important; margin-top:32px !important; font-size:9px !important; line-height:1.5 !important; letter-spacing:1px !important; }
+
+  /* Kandungan lain: satu kolum dan jarak konsisten */
+  .st-key-home_story [data-testid="stHorizontalBlock"],
+  .st-key-home_pickup [data-testid="stHorizontalBlock"],
+  .st-key-cta_panel [data-testid="stHorizontalBlock"] {
+    display:flex !important; flex-direction:column !important; gap:18px !important;
+  }
+  .st-key-home_story [data-testid="stColumn"],
+  .st-key-home_pickup [data-testid="stColumn"] { width:100% !important; flex:0 0 100% !important; min-width:0 !important; }
+  .st-key-home_menu1, .st-key-home_menu2, [class*="st-key-card_menu"] {
+    display:block !important; width:100% !important; box-sizing:border-box !important;
+    padding:16px !important; margin:0 0 16px !important; transform:none !important;
+  }
+  .st-key-home_menu1 img, .st-key-home_menu2 img, [class*="st-key-card_menu"] img {
+    display:block !important; width:100% !important; height:auto !important;
+    aspect-ratio:16/10 !important; object-fit:cover !important;
+  }
+  .st-key-home_menu1 .h3, .st-key-home_menu2 .h3, [class*="st-key-card_menu"] .mn-name {
+    font-size:19px !important; line-height:1.3 !important; overflow-wrap:anywhere !important;
+  }
+  .st-key-cta_panel { padding:32px 22px !important; }
+  .st-key-cta_panel .h2 { font-size:27px !important; line-height:1.2 !important; }
+  .st-key-sitefooter { padding-left:20px !important; padding-right:20px !important; }
+
+  /* Bottom navigation: empat pilihan sama lebar */
+  .st-key-mnav {
+    display:flex !important; position:fixed !important; left:0 !important; right:0 !important; bottom:0 !important;
+    width:100% !important; z-index:2000 !important; box-sizing:border-box !important;
+    padding:8px 6px calc(8px + env(safe-area-inset-bottom)) !important;
+    background:#fff !important; border-top:1px solid #e8e3d6 !important;
+    box-shadow:0 -5px 18px rgba(20,40,25,.08) !important;
+  }
+  .st-key-mnav [data-testid="stHorizontalBlock"] { display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important; gap:2px !important; justify-content:space-around !important; }
+  .st-key-mnav [data-testid="stColumn"] { display:flex !important; flex:1 1 25% !important; width:25% !important; min-width:0 !important; justify-content:center !important; }
+  .st-key-mnav [data-testid="stVerticalBlock"] { align-items:center !important; }
+  .st-key-mnav [data-testid="stButton"], .st-key-mnav button { width:100% !important; }
+  .st-key-mnav button { min-width:0 !important; min-height:58px !important; padding:4px 2px !important; border-radius:14px !important; gap:2px !important; }
+  .st-key-mnav button p { font-size:11px !important; line-height:1.2 !important; white-space:nowrap !important; }
+  .st-key-mnav button::before { width:20px !important; height:20px !important; }
+
+  /* Elak teks/komponen panjang pecah keluar skrin */
+  .h1, .h2, .h3, .mut, .lead, .panel, .pickup-highlight, .card, .stat {
+    max-width:100% !important; overflow-wrap:break-word !important; word-break:normal !important;
+  }
+  .grid3, .grid4 { grid-template-columns:1fr !important; gap:14px !important; }
+  [data-testid="stForm"] { padding:20px 16px !important; }
+}
+
 </style>
 """.replace("__PRICE__", f"{PRICE:.2f}"),
     unsafe_allow_html=True,
@@ -818,7 +924,7 @@ def public_nav():
         with c3:
             st.button("Tempah Sekarang", key="nav_book_now", type="primary", on_click=go, args=("menu",), use_container_width=True)
     with st.container(key="mnav"):
-        mitems = [("home", "Utama"), ("menu", "Menu"), ("about", "Tentang")]
+        mitems = [("home", "Utama"), ("menu", "Menu"), ("about", "Tentang"), ("location", "Lokasi")]
         if st.session_state.admin_ok:
             mitems.append(("admin", "Admin"))
         for col, (k, label) in zip(st.columns(len(mitems)), mitems):
