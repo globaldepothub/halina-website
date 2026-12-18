@@ -1569,6 +1569,18 @@ details div{color:#bdc8ba!important}
   .st-key-herobtns button{width:100%!important;min-width:0!important;height:auto!important;min-height:58px!important;padding:9px 7px!important;border-radius:15px!important;display:flex!important;align-items:center!important;justify-content:center!important}
   .st-key-herobtns button p{font-size:clamp(11px,3.2vw,13px)!important;line-height:1.2!important;letter-spacing:0!important;font-weight:800!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;margin:0!important}
 }
+
+
+/* FINAL MOBILE HERO BUTTON POLISH: tighter gap + matching premium style */
+@media (max-width:800px){
+  .st-key-herobtns{max-width:420px!important;margin:22px auto 0!important}
+  .st-key-herobtns [data-testid="stHorizontalBlock"]{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:6px!important;justify-content:center!important;width:100%!important}
+  .st-key-herobtns [data-testid="stColumn"],.st-key-herobtns [data-testid="column"]{display:flex!important;flex:1 1 0!important;width:50%!important;min-width:0!important;max-width:50%!important}
+  .st-key-herobtns [data-testid="stVerticalBlock"],.st-key-herobtns [data-testid="stButton"]{width:100%!important}
+  .st-key-herobtns button,.st-key-herobtns button[kind="primary"],.st-key-herobtns button[kind="secondary"],.st-key-herobtns button[data-testid="stBaseButton-primary"],.st-key-herobtns button[data-testid="stBaseButton-secondary"]{width:100%!important;min-width:0!important;min-height:58px!important;height:auto!important;padding:9px 6px!important;border-radius:15px!important;background:linear-gradient(135deg,#e9c56f,#c99a3e)!important;border:1px solid #c99a3e!important;color:#183b28!important;box-shadow:0 7px 18px rgba(171,126,43,.22),inset 0 1px 0 rgba(255,255,255,.55)!important}
+  .st-key-herobtns button p,.st-key-herobtns button[kind="primary"] p,.st-key-herobtns button[kind="secondary"] p,.st-key-herobtns button[data-testid="stBaseButton-primary"] p,.st-key-herobtns button[data-testid="stBaseButton-secondary"] p{font-size:clamp(11px,3.1vw,13px)!important;line-height:1.2!important;letter-spacing:0!important;font-weight:800!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;color:#183b28!important;margin:0!important}
+}
+
 </style>
 """.replace("__PRICE__", f"{PRICE:.2f}"),
     unsafe_allow_html=True,
